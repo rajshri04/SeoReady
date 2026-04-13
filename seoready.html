@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO-Ready — Fix Your AI-Built Website for Google Search</title>
+  <meta name="description" content="Free visual tool to audit and fix SEO problems in websites built with Lovable, Bolt, Framer, v0.dev. Step-by-step diagrams, copy-paste code, deployment guide." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://yourdomain.com/" />
+  <meta property="og:title" content="SEO-Ready — Fix Your AI-Built Website for Google Search" />
+  <meta property="og:description" content="Free visual SEO tool for websites built with AI tools like Lovable, Bolt, and Framer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yourdomain.com/" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"SEO-Ready","description":"Visual SEO audit and fix tool for AI-generated websites","url":"https://yourdomain.com","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --brand:#2A7F94;--brand-light:#E0F2F7;--brand-mid:#3A9AB0;
+      --accent:#0D3D4A;--accent-light:#F0F8FA;
+      --danger:#C0392B;--danger-light:#FDECEA;
+      --success:#1A7A5E;--success-light:#E6F7F3;
+      --gray-50:#F0F8FA;--gray-100:#E0F2F7;--gray-200:#B8DDE8;
+      --gray-400:#7BBFCC;--gray-600:#4A8A9A;--gray-800:#1A4A57;--gray-900:#0D3D4A;
+      --ai:#1a4f8a;--ai-light:#e8f0fb;--ai-mid:#2d6cc4;
+      --font-sans:system-ui,-apple-system,sans-serif;
+      --radius:8px;--radius-lg:14px;
+      --shadow:0 1px 3px rgba(13,61,74,.1);--shadow-md:0 4px 16px rgba(13,61,74,.14);
+    }
+    body{font-family:var(--font-sans);background:#F0F8FA;color:#1A4A57;line-height:1.6;font-size:15px}
+    /* NAV */
+    header{background:#ffffff;border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:100}
+    nav{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:54px}
+    .logo{font-weight:800;font-size:17px;color:var(--brand);letter-spacing:-.5px}
+    .logo span{color:var(--accent)}
+    .nav-steps{display:flex;gap:3px}
+    .nav-step{padding:4px 11px;border-radius:20px;font-size:12px;color:var(--gray-400);cursor:pointer;border:none;background:none;transition:all .15s;font-weight:500}
+    .nav-step.active{background:var(--brand-light);color:var(--brand);font-weight:700}
+    .nav-step:hover:not(.active){background:var(--gray-100)}
+    /* HERO */
+    .hero{background:linear-gradient(135deg,#0D3D4A 0%,#1A5F70 50%,#2A7F94 100%);color:#fff;padding:3rem 1.5rem 2.5rem;text-align:center}
+    .hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:.75rem;letter-spacing:-1px;line-height:1.15}
+    .hero h1 em{color:#B8DDE8;font-style:normal}
+    .hero p{font-size:1rem;opacity:.88;max-width:520px;margin:0 auto 1.5rem}
+    .hero-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+    .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 12px;font-size:12px}
+    /* LAYOUT */
+    main{max-width:960px;margin:0 auto;padding:2rem 1.5rem 4rem}
+    .step-section{display:none}
+    .step-section.active{display:block}
+    .section-title{font-size:1.25rem;font-weight:800;color:var(--gray-900);margin-bottom:.3rem;letter-spacing:-.3px}
+    .section-sub{color:var(--gray-600);margin-bottom:1.5rem;font-size:14px;max-width:620px}
+    /* CARDS */
+    .card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+    /* VISUAL EXPLAINER BOXES */
+    .visual-box{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+    .visual-box-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--brand);margin-bottom:.75rem}
+    /* TOOL SELECTOR */
+    .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:1.5rem}
+    .tool-btn{background:#fff;border:2px solid var(--gray-200);border-radius:var(--radius-lg);padding:1rem .75rem;cursor:pointer;text-align:center;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:6px}
+    .tool-btn:hover{border-color:var(--brand-mid);background:var(--brand-light)}
+    .tool-btn.selected{border-color:var(--brand);background:var(--brand-light)}
+    .tool-icon{font-size:24px}
+    .tool-name{font-size:13px;font-weight:700;color:var(--gray-800)}
+    .tool-type{font-size:10px;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px}
+    /* RISK BADGE ON TOOL CARDS */
+    .tool-risk{font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;margin-top:2px}
+    .risk-high{background:#FDECEA;color:#C0392B}
+    .risk-med{background:#FEF9E7;color:#8B6914}
+    .risk-low{background:var(--success-light);color:var(--success)}
+    /* PROBLEM PANEL */
+    .problem-panel{display:none;margin-bottom:1.5rem}
+    .problem-panel.visible{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    @media(max-width:600px){.problem-panel.visible{grid-template-columns:1fr}}
+    .problem-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:1.1rem 1.25rem;box-shadow:var(--shadow)}
+    .problem-card-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:.6rem}
+    .problem-card-label.red{color:var(--danger)}
+    .problem-card-label.green{color:var(--success)}
+    .problem-tag{display:inline-flex;align-items:center;gap:5px;background:var(--danger-light);color:var(--danger);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;margin:3px 3px 0 0}
+    .fix-tag{display:inline-flex;align-items:center;gap:5px;background:var(--success-light);color:var(--success);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;margin:3px 3px 0 0}
+    /* CHECKLIST */
+    .checklist-section-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:5px 11px;border-radius:20px;display:inline-flex;align-items:center;gap:6px;margin:1.25rem 0 .75rem}
+    .label-google{background:var(--brand-light);color:var(--brand)}
+    .label-ai{background:var(--ai-light);color:var(--ai)}
+    .check-row{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:.85rem 1rem;margin-bottom:8px;box-shadow:var(--shadow);transition:border-color .15s}
+    .check-row:hover{border-color:var(--gray-400)}
+    .check-row.status-yes{border-left:3px solid var(--success)}
+    .check-row.status-no{border-left:3px solid var(--danger)}
+    .check-row.status-unsure{border-left:3px solid #D97706}
+    .check-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .check-left{flex:1;min-width:0}
+    .check-label{font-weight:700;font-size:13px;color:var(--gray-900);margin-bottom:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .check-question{font-size:13px;color:var(--gray-600);margin-bottom:8px}
+    .check-btns{display:flex;gap:6px;flex-shrink:0;align-items:flex-start;padding-top:2px}
+    .yn-btn{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);transition:all .15s}
+    .yn-btn:hover{border-color:var(--gray-400)}
+    .yn-btn.yes.active{background:var(--success-light);border-color:var(--success);color:var(--success)}
+    .yn-btn.no.active{background:var(--danger-light);border-color:var(--danger);color:var(--danger)}
+    .yn-btn.unsure.active{background:#FEF9E7;border-color:#C8960C;color:#7A6000}
+    .check-result{display:none;margin-top:10px;padding:.75rem 1rem;border-radius:var(--radius);font-size:12px;line-height:1.6}
+    .check-result.show{display:block}
+    .check-result.good{background:var(--success-light);border-left:3px solid var(--success);color:#1A5F70}
+    .check-result.fix{background:var(--danger-light);border-left:3px solid var(--danger);color:#922B21}
+    .check-result.unsure{background:#FEF9E7;border-left:3px solid #C8960C;color:#7A6000}
+    .check-result ol,.check-result ul{padding-left:1.1rem;margin-top:5px}
+    .check-result li{margin-bottom:3px}
+    .check-result code{background:rgba(0,0,0,.07);padding:1px 5px;border-radius:3px;font-size:11px}
+    .check-status-icon{font-size:14px;flex-shrink:0}
+    .impact-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;display:inline-block}
+    .impact-high{background:#FDECEA;color:#C0392B}
+    .impact-med{background:#FEF9E7;color:#8B6914}
+    .impact-low{background:var(--brand-light);color:var(--brand)}
+    .impact-ai{background:var(--ai-light);color:var(--ai)}
+    /* PROGRESS */
+    .progress-wrap{background:var(--gray-100);border-radius:20px;height:7px;overflow:hidden}
+    .progress-bar{height:100%;background:var(--brand);border-radius:20px;transition:width .4s ease;width:0%}
+    .progress-label{font-size:12px;color:var(--gray-600);margin-bottom:4px;font-weight:600}
+    /* FORMS */
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.25rem}
+    @media(max-width:580px){.form-grid{grid-template-columns:1fr}}
+    .form-group{display:flex;flex-direction:column;gap:5px}
+    .form-group.full{grid-column:1/-1}
+    label{font-size:12px;font-weight:700;color:var(--gray-600)}
+    input,textarea,select{border:1px solid var(--gray-200);border-radius:var(--radius);padding:8px 11px;font-size:13px;font-family:var(--font-sans);color:var(--gray-800);background:#fff;width:100%;transition:border-color .15s}
+    input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(190,81,3,.18)}
+    textarea{resize:vertical;min-height:72px}
+    /* CODE TABS */
+    .tab-row{display:flex;gap:4px;margin-bottom:1.25rem;flex-wrap:wrap}
+    .tab-btn{padding:6px 13px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--gray-200);background:#fff;color:var(--gray-600);transition:all .15s}
+    .tab-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .snippet-block{margin-bottom:1.25rem}
+    .snippet-header{display:flex;justify-content:space-between;align-items:center;background:var(--gray-800);color:#fff;padding:9px 14px;border-radius:var(--radius) var(--radius) 0 0;font-size:12px;font-weight:700}
+    .copy-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:5px;padding:3px 10px;font-size:11px;cursor:pointer;transition:background .15s}
+    .copy-btn:hover{background:rgba(255,255,255,.3)}
+    .copy-btn.copied{background:var(--brand);border-color:var(--brand)}
+    pre{background:#1e1e1e;color:#d4d4d4;padding:.9rem 1.1rem;border-radius:0 0 var(--radius) var(--radius);overflow-x:auto;font-size:12px;line-height:1.55;font-family:'Courier New',monospace;white-space:pre-wrap;word-break:break-all}
+    .info-box{background:#E0F2F7;border:1px solid #B8DDE8;border-radius:var(--radius);padding:.85rem 1.1rem;font-size:13px;color:var(--gray-800);margin-bottom:1rem}
+    .info-box strong{color:#0D3D4A}
+    /* DEPLOY STEPS */
+    .deploy-step{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:start;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:1rem 1.1rem;margin-bottom:8px;box-shadow:var(--shadow)}
+    .step-num{width:32px;height:32px;border-radius:50%;background:var(--brand-light);color:var(--brand);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .deploy-step.done-step .step-num{background:var(--brand);color:#fff}
+    .step-content h4{font-size:13px;font-weight:700;margin-bottom:3px;color:var(--gray-900)}
+    .step-content p{font-size:12px;color:var(--gray-600);line-height:1.5}
+    .step-content a{color:var(--brand);text-decoration:underline}
+    .step-content code{background:var(--gray-100);padding:1px 5px;border-radius:4px;font-size:11px}
+    .step-visual{margin-top:8px;background:#F0F8FA;border-radius:var(--radius);padding:.6rem .9rem;border-left:3px solid var(--brand)}
+    .step-visual p{font-size:11px;color:var(--gray-600);margin-bottom:2px}
+    .step-check{width:20px;height:20px;border-radius:5px;border:2px solid var(--gray-200);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;transition:all .15s;margin-top:2px}
+    .step-check.checked{background:var(--brand);border-color:var(--brand)}
+    /* SCORECARD */
+    .score-split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+    .score-split-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:1.1rem;box-shadow:var(--shadow)}
+    .score-split-label{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:.6rem}
+    .score-split-label.google{color:var(--brand)}
+    .score-split-label.ai{color:var(--ai)}
+    .split-num{font-size:1.8rem;font-weight:800;line-height:1;margin-bottom:3px}
+    .split-num.google{color:var(--brand)}
+    .split-num.ai{color:var(--ai)}
+    .split-bar-wrap{background:var(--gray-100);border-radius:20px;height:5px;margin-top:7px;overflow:hidden}
+    .split-bar{height:100%;border-radius:20px;transition:width .4s ease;width:0%}
+    .split-bar.google{background:var(--brand)}
+    .split-bar.ai{background:var(--ai)}
+    .combined-score-row{display:flex;align-items:center;justify-content:space-between;background:var(--gray-100);border-radius:var(--radius);padding:9px 14px;margin-bottom:1.25rem;font-size:13px;color:var(--gray-600)}
+    .combined-score-row strong{color:var(--gray-900);font-size:14px}
+    .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .score-item{padding:9px 12px;border-radius:var(--radius);border:1px solid;display:flex;align-items:center;gap:8px;font-size:12px}
+    .score-item.pass{background:var(--success-light);border-color:#b8d4a0;color:#1A5F70}
+    .score-item.fail{background:var(--danger-light);border-color:#f5c6c2;color:#922B21}
+    .score-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .score-item.pass .score-dot{background:var(--success)}
+    .score-item.fail .score-dot{background:var(--danger)}
+    /* BUTTONS */
+    .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:var(--radius);font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all .15s;text-decoration:none}
+    .btn-primary{background:var(--brand);color:#fff}
+    .btn-primary:hover{background:#1A6678}
+    .btn-secondary{background:#E0F2F7;color:#0D3D4A}
+    .btn-secondary:hover{background:#B8DDE8}
+    .btn-row{display:flex;gap:10px;justify-content:flex-end;margin-top:1.5rem;flex-wrap:wrap}
+    /* SVG DIAGRAMS */
+    .diagram-wrap{margin-bottom:1.5rem}
+    .diagram-wrap svg{width:100%;height:auto;display:block}
+    /* HOW-TO PATH VISUAL */
+    .path-steps{display:flex;align-items:flex-start;gap:0;margin:1rem 0 1.5rem;overflow-x:auto;padding-bottom:4px}
+    .path-step{flex:1;min-width:100px;text-align:center;position:relative}
+    .path-step:not(:last-child)::after{content:'';position:absolute;top:18px;right:-1px;width:calc(100% - 36px);height:2px;background:var(--gray-200);left:calc(50% + 18px)}
+    .path-step.active::after,.path-step.done::after{background:var(--brand)}
+    .path-icon{width:36px;height:36px;border-radius:50%;background:var(--gray-100);border:2px solid var(--gray-200);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:16px;position:relative;z-index:1;transition:all .2s}
+    .path-step.active .path-icon{background:var(--brand-light);border-color:var(--brand)}
+    .path-step.done .path-icon{background:var(--brand);border-color:var(--brand);color:#fff}
+    .path-label{font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;line-height:1.3}
+    .path-step.active .path-label{color:var(--brand)}
+    .path-step.done .path-label{color:var(--brand)}
+    /* STAT PILLS */
+    .stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem}
+    .stat-pill{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:8px 14px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
+    .stat-pill .stat-num{font-size:1.3rem;font-weight:800;color:var(--brand)}
+    .stat-pill .stat-num.ai{color:var(--ai)}
+    .stat-pill .stat-num.danger{color:var(--danger)}
+    .stat-pill .stat-desc{font-size:11px;color:var(--gray-600);line-height:1.3}
+    /* BEFORE/AFTER */
+    .before-after{display:grid;grid-template-columns:1fr auto 1fr;gap:.75rem;align-items:center;margin-bottom:1.5rem}
+    .ba-box{border-radius:var(--radius-lg);padding:1rem;font-size:12px;line-height:1.5}
+    .ba-box.before{background:var(--danger-light);border:1px solid #f5c6c2}
+    .ba-box.after{background:var(--success-light);border:1px solid #b8d4a0}
+    .ba-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.4rem}
+    .ba-label.before{color:var(--danger)}
+    .ba-label.after{color:var(--success)}
+    .ba-arrow{font-size:1.5rem;color:var(--gray-400);text-align:center}
+    /* AI WRITING ASSISTANT */
+    .ai-writer{margin-top:6px}
+    .ai-writer-trigger{font-size:11px;color:var(--ai);background:none;border:none;cursor:pointer;padding:0;font-family:var(--font-sans);font-weight:600;opacity:.7;transition:opacity .15s;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+    .ai-writer-trigger:hover{opacity:1}
+    .ai-writer-body{display:none;margin-top:8px;background:var(--ai-light);border:1px solid #b3cef5;border-radius:var(--radius);padding:10px 12px}
+    .ai-writer-body.open{display:block}
+    .ai-draft{width:100%;border:1px solid var(--gray-200);border-radius:var(--radius);padding:7px 10px;font-size:12px;font-family:var(--font-sans);color:var(--gray-800);background:#fff;resize:vertical;min-height:52px;outline:none}
+    .ai-draft:focus{border-color:var(--ai);box-shadow:0 0 0 2px rgba(26,79,138,.1)}
+    .ai-draft::placeholder{color:var(--gray-400)}
+    .ai-tones{display:flex;gap:4px;flex-wrap:wrap;margin:7px 0}
+    .tone-btn{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid #b3cef5;background:#fff;color:var(--ai);transition:all .15s}
+    .tone-btn:hover{background:var(--ai);color:#fff;border-color:var(--ai)}
+    .tone-btn.active{background:var(--ai);color:#fff;border-color:var(--ai)}
+    .ai-generate-btn{padding:5px 13px;background:var(--ai);color:#fff;border:none;border-radius:var(--radius);font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font-sans);transition:background .15s}
+    .ai-generate-btn:hover{background:#163d6e}
+    .ai-generate-btn:disabled{opacity:.5;cursor:not-allowed}
+    .ai-result{margin-top:8px;display:none}
+    .ai-result.show{display:block}
+    .ai-result-box{background:#fff;border:1px solid #b3cef5;border-radius:var(--radius);padding:8px 10px;font-size:12px;color:var(--gray-800);line-height:1.6}
+    .ai-result-actions{display:flex;gap:6px;margin-top:6px}
+    .ai-use-btn{padding:4px 11px;background:var(--ai);color:#fff;border:none;border-radius:var(--radius);font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+    .ai-use-btn:hover{background:#163d6e}
+    .ai-retry-btn{padding:4px 11px;background:none;color:var(--ai);border:1px solid #b3cef5;border-radius:var(--radius);font-size:11px;font-weight:600;cursor:pointer;font-family:var(--font-sans)}
+    .ai-retry-btn:hover{background:#fff}
+    .ai-loading{font-size:11px;color:var(--ai);padding:4px 0;display:none;opacity:.7}
+    .ai-loading.show{display:block}
+    .ai-error{font-size:11px;color:var(--danger);padding:4px 0;display:none}
+    .ai-error.show{display:block}
+    /* TOOLTIPS */
+    .tooltip-wrap{position:relative;display:inline-block;margin-left:5px;vertical-align:middle}
+    .tooltip-icon{width:16px;height:16px;border-radius:50%;background:var(--gray-200);color:var(--gray-600);font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:none;transition:background .15s;font-family:var(--font-sans);flex-shrink:0}
+    .tooltip-icon:hover{background:var(--brand);color:#fff}
+    .tooltip-box{display:none;position:absolute;left:0;top:24px;z-index:200;background:var(--gray-900);color:#fff;border-radius:var(--radius);padding:.7rem .9rem;font-size:12px;line-height:1.6;width:260px;font-weight:400;box-shadow:var(--shadow-md)}
+    .tooltip-box.right{left:auto;right:0}
+    .tooltip-wrap:hover .tooltip-box,.tooltip-wrap:focus-within .tooltip-box{display:block}
+    .tooltip-box strong{color:#B8DDE8}
+    .tooltip-box a{color:#90BEF0}
+    /* HOSTING SELECTOR */
+    .host-btn{background:#fff;border:2px solid var(--gray-200);border-radius:var(--radius-lg);padding:1rem;cursor:pointer;text-align:left;transition:all .15s;display:flex;flex-direction:column;gap:3px}
+    .host-btn:hover{border-color:var(--brand-mid);background:var(--brand-light)}
+    .host-btn.selected{border-color:var(--brand);background:var(--brand-light)}
+    .host-name{font-size:14px;font-weight:700;color:var(--gray-900)}
+    .host-desc{font-size:11px;color:var(--gray-600);line-height:1.4}
+    .host-badge{display:inline-block;margin-top:5px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--brand-light);color:var(--brand)}
+    .host-badge-gray{background:var(--gray-100);color:var(--gray-600)}
+    /* MODE CHOOSER */
+    .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.5rem 0}
+    @media(max-width:600px){.mode-grid{grid-template-columns:1fr}}
+    .mode-card{border:2px solid var(--gray-200);border-radius:var(--radius-lg);padding:1.5rem;cursor:pointer;background:#fff;text-align:left;transition:all .2s;position:relative;overflow:hidden}
+    .mode-card:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+    .mode-card.selected{border-color:var(--brand);background:var(--brand-light)}
+    .mode-icon{font-size:2rem;margin-bottom:.75rem;display:block}
+    .mode-title{font-size:1rem;font-weight:800;color:var(--gray-900);margin-bottom:.4rem}
+    .mode-subtitle{font-size:13px;color:var(--gray-600);line-height:1.5;margin-bottom:1rem}
+    .mode-bullets{list-style:none;padding:0;margin:0}
+    .mode-bullets li{font-size:12px;color:var(--gray-600);padding:3px 0;padding-left:18px;position:relative;line-height:1.4}
+    .mode-bullets li::before{content:'✓';position:absolute;left:0;color:var(--brand);font-weight:700}
+    .mode-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-top:.75rem}
+    .mode-badge-dfy{background:var(--brand);color:#fff}
+    .mode-badge-diy{background:var(--gray-100);color:var(--gray-600)}
+    /* DONE-FOR-YOU PATH */
+    .dfy-step{display:none}
+    .dfy-step.active{display:block}
+    .dfy-progress{display:flex;align-items:center;gap:0;margin-bottom:2rem;overflow-x:auto;padding-bottom:4px}
+    .dfy-prog-step{flex:1;min-width:80px;text-align:center;position:relative}
+    .dfy-prog-step:not(:last-child)::after{content:'';position:absolute;top:14px;left:calc(50% + 14px);width:calc(100% - 28px);height:2px;background:var(--gray-200)}
+    .dfy-prog-step.done:not(:last-child)::after,.dfy-prog-step.active:not(:last-child)::after{background:var(--brand)}
+    .dfy-prog-dot{width:28px;height:28px;border-radius:50%;background:var(--gray-100);border:2px solid var(--gray-200);display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:11px;font-weight:800;color:var(--gray-400);position:relative;z-index:1;transition:all .2s}
+    .dfy-prog-step.active .dfy-prog-dot{background:var(--brand-light);border-color:var(--brand);color:var(--brand)}
+    .dfy-prog-step.done .dfy-prog-dot{background:var(--brand);border-color:var(--brand);color:#fff}
+    .dfy-prog-label{font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.4px}
+    .dfy-prog-step.active .dfy-prog-label{color:var(--brand)}
+    .dfy-prog-step.done .dfy-prog-label{color:var(--brand)}
+    .dfy-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.25rem}
+    @media(max-width:580px){.dfy-input-grid{grid-template-columns:1fr}}
+    .dfy-processing{text-align:center;padding:2.5rem 1rem}
+    .dfy-spinner{width:48px;height:48px;border:4px solid var(--gray-200);border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1rem}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .dfy-processing-title{font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:.5rem}
+    .dfy-processing-log{font-size:12px;color:var(--gray-600);line-height:2;font-family:monospace}
+    .dfy-result-files{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:1.25rem 0}
+    @media(max-width:500px){.dfy-result-files{grid-template-columns:1fr}}
+    .dfy-file-card{background:var(--brand-light);border:1px solid var(--gray-200);border-radius:var(--radius);padding:.75rem 1rem;font-size:12px}
+    .dfy-file-name{font-weight:700;color:var(--gray-900);margin-bottom:2px}
+    .dfy-file-desc{color:var(--gray-600);font-size:11px}
+    .dfy-file-status{font-size:10px;font-weight:700;color:var(--brand);margin-top:4px}
+    .dfy-code-area{background:#1e1e1e;color:#d4d4d4;border-radius:var(--radius);padding:1rem;font-family:'Courier New',monospace;font-size:11px;line-height:1.6;overflow-x:auto;margin-bottom:8px;white-space:pre;max-height:200px;overflow-y:auto}
+    .dfy-file-block{margin-bottom:1.25rem}
+    .dfy-file-header{display:flex;justify-content:space-between;align-items:center;background:var(--gray-800);color:#fff;padding:8px 14px;border-radius:var(--radius) var(--radius) 0 0;font-size:12px;font-weight:700}
+    /* FOOTER */
+    footer{text-align:center;padding:1.75rem 1rem;border-top:1px solid var(--gray-200);font-size:12px;color:var(--gray-400)}
+    @media(max-width:640px){
+      .hero{padding:2rem 1rem 2rem}
+      main{padding:1.25rem 1rem 3rem}
+      .nav-steps{display:none}
+      .score-grid{grid-template-columns:1fr}
+      .before-after{grid-template-columns:1fr}
+      .ba-arrow{display:none}
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">SEO<span>Ready</span></div>
+    <div class="nav-steps" id="nav-steps-diy" style="display:flex">
+      <button class="nav-step" onclick="goDfyStep(0)">← Start</button>
+      <button class="nav-step active" onclick="goStep(1)">1. Your tool</button>
+      <button class="nav-step" onclick="goStep(2)">2. Audit</button>
+      <button class="nav-step" onclick="goStep(3)">3. Fix it</button>
+      <button class="nav-step" onclick="goStep(4)">4. Deploy</button>
+      <button class="nav-step" onclick="goStep(5)">5. Score</button>
+    </div>
+    <div class="nav-steps" id="nav-steps-dfy" style="display:none">
+      <button class="nav-step" onclick="goDfyStep(0)">← Start</button>
+      <button class="nav-step active" id="dfy-nav-1" onclick="goDfyStep(1)">1. Details</button>
+      <button class="nav-step" id="dfy-nav-2" onclick="goDfyStep(2)">2. Generating</button>
+      <button class="nav-step" id="dfy-nav-3" onclick="goDfyStep(3)">3. Download</button>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Your AI-built website is <em>invisible</em>.<br>Let's fix that — for real.</h1>
+  <p>Step-by-step diagrams + copy-paste code to fix Google SEO and AI agent visibility for sites built with Lovable, Bolt, Framer, and more.</p>
+  <div class="hero-badges">
+    <span class="badge">Lovable</span><span class="badge">Bolt.new</span><span class="badge">Framer</span>
+    <span class="badge">v0.dev</span><span class="badge">Cursor</span><span class="badge">Webflow</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════
+     STEP 0 — MODE CHOOSER (shown first)
+═══════════════════════════════════════════════ -->
+<section class="step-section active" id="step-0" aria-label="Choose how you want to fix your site">
+
+  <h2 class="section-title">How would you like to fix your site?</h2>
+  <p class="section-sub">Choose the option that suits you. You can always come back and switch.</p>
+
+  <div class="mode-grid">
+
+    <!-- OPTION A: Done For You -->
+    <button class="mode-card" onclick="choosePath('dfy')" id="mode-dfy">
+      <span class="mode-icon">🚀</span>
+      <div class="mode-title">Do it for me</div>
+      <div class="mode-subtitle">You give us your site details — we generate all the fixed files ready to upload. No technical knowledge needed.</div>
+      <ul class="mode-bullets">
+        <li>Paste your GitHub repo URL</li>
+        <li>Fill in 4 fields (name, domain, title, description)</li>
+        <li>We generate every fixed file for you</li>
+        <li>Download and upload to GitHub — done</li>
+      </ul>
+      <span class="mode-badge mode-badge-dfy">⚡ Fastest — ~5 minutes</span>
+    </button>
+
+    <!-- OPTION B: Guide Me -->
+    <button class="mode-card" onclick="choosePath('diy')" id="mode-diy">
+      <span class="mode-icon">🗺</span>
+      <div class="mode-title">Guide me through it</div>
+      <div class="mode-subtitle">We walk you through each SEO issue step by step. You'll understand what each fix does and apply them yourself.</div>
+      <ul class="mode-bullets">
+        <li>Audit your site with Yes / No questions</li>
+        <li>See exactly what needs fixing and why</li>
+        <li>Copy-paste code snippets for each fix</li>
+        <li>Full deployment checklist included</li>
+      </ul>
+      <span class="mode-badge mode-badge-diy">📚 Learn as you go — ~30 minutes</span>
+    </button>
+
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     DONE-FOR-YOU — A1: YOUR DETAILS
+═══════════════════════════════════════════════ -->
+<section class="step-section" id="step-dfy-1" aria-label="Enter your site details">
+
+  <div class="dfy-progress">
+    <div class="dfy-prog-step active" id="dfy-prog-1">
+      <div class="dfy-prog-dot">1</div>
+      <div class="dfy-prog-label">Details</div>
+    </div>
+    <div class="dfy-prog-step" id="dfy-prog-2">
+      <div class="dfy-prog-dot">2</div>
+      <div class="dfy-prog-label">Generating</div>
+    </div>
+    <div class="dfy-prog-step" id="dfy-prog-3">
+      <div class="dfy-prog-dot">3</div>
+      <div class="dfy-prog-label">Your files</div>
+    </div>
+    <div class="dfy-prog-step" id="dfy-prog-4">
+      <div class="dfy-prog-dot">4</div>
+      <div class="dfy-prog-label">Upload guide</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Tell us about your site</h2>
+  <p class="section-sub">Just 4 fields. Everything else gets generated automatically from these details.</p>
+
+  <div class="card">
+    <div class="dfy-input-grid">
+      <div class="form-group">
+        <label for="dfy-name">Your site or business name <span style="color:var(--danger)">*</span>
+          <span class="tooltip-wrap"><button class="tooltip-icon" tabindex="0">?</button>
+            <div class="tooltip-box">The name of your website or business as you want it to appear in Google results. Example: <em>Bloom Florist London</em> or <em>Apex Web Studio</em></div>
+          </span>
+        </label>
+        <input type="text" id="dfy-name" placeholder="e.g. Bloom Florist London"/>
+      </div>
+      <div class="form-group">
+        <label for="dfy-url">Your website URL <span style="color:var(--danger)">*</span>
+          <span class="tooltip-wrap"><button class="tooltip-icon" tabindex="0">?</button>
+            <div class="tooltip-box right">Your full website address. If you're on Lovable it looks like <em>https://yourproject.lovable.app</em>. If you have a domain, use that.</div>
+          </span>
+        </label>
+        <input type="text" id="dfy-url" placeholder="https://yoursite.com"/>
+      </div>
+      <div class="form-group" style="grid-column:1/-1">
+        <label for="dfy-title">Page title — the blue link shown in Google results <span style="color:var(--danger)">*</span>
+          <span class="tooltip-wrap"><button class="tooltip-icon" tabindex="0">?</button>
+            <div class="tooltip-box"><strong>Good formula:</strong> [Business name] — [What you do] + [Location]<br><br>Example: <em>Bloom Florist London — Fresh Flowers &amp; Same-Day Delivery</em><br><br>Keep it under 60 characters.</div>
+          </span>
+        </label>
+        <input type="text" id="dfy-title" placeholder="e.g. Bloom Florist London — Fresh Flowers &amp; Same-Day Delivery"/>
+        <span id="dfy-title-count" style="font-size:11px;color:var(--gray-400)">0 characters</span>
+        <div class="ai-writer" id="ai-writer-dfy-title">
+          <button class="ai-writer-trigger" onclick="toggleAiWriter('dfy-title')" id="ai-writer-dfy-title-trigger">✦ Help me write this</button>
+          <div class="ai-writer-body" id="ai-writer-dfy-title-body">
+            <label style="font-size:11px;font-weight:700;color:var(--ai);margin-bottom:4px;display:block">Describe your site in your own words</label>
+            <textarea class="ai-draft" id="ai-draft-dfy-title" placeholder="e.g. I run a florist shop in London. We sell fresh flowers and offer same-day delivery."></textarea>
+            <div class="ai-tones" id="ai-tones-dfy-title">
+              <span style="font-size:11px;color:var(--gray-600);font-weight:600;align-self:center">Tone:</span>
+              <button class="tone-btn active" onclick="setTone('dfy-title','professional')">Professional</button>
+              <button class="tone-btn" onclick="setTone('dfy-title','friendly')">Friendly</button>
+              <button class="tone-btn" onclick="setTone('dfy-title','concise')">Concise</button>
+              <button class="tone-btn" onclick="setTone('dfy-title','casual')">Casual</button>
+            </div>
+            <button class="ai-generate-btn" id="ai-gen-dfy-title-btn" onclick="generateWithAI('dfy-title')">✨ Generate title</button>
+            <div class="ai-loading" id="ai-loading-dfy-title">Writing your title...</div>
+            <div class="ai-error" id="ai-error-dfy-title"></div>
+            <div class="ai-result" id="ai-result-dfy-title">
+              <div class="ai-result-box" id="ai-result-dfy-title-text"></div>
+              <div class="ai-result-actions">
+                <button class="ai-use-btn" onclick="useAiResultDfy('title')">Use this title</button>
+                <button class="ai-retry-btn" onclick="generateWithAI('dfy-title')">Try again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group" style="grid-column:1/-1">
+        <label for="dfy-desc">Meta description — the sentence under your title in Google <span style="color:var(--danger)">*</span>
+          <span class="tooltip-wrap"><button class="tooltip-icon" tabindex="0">?</button>
+            <div class="tooltip-box"><strong>Good formula:</strong> What you offer + who it's for + key benefit.<br><br>Example: <em>Fresh flowers and bouquets delivered same-day across London. Order online or visit our shop.</em><br><br>Keep it under 160 characters.</div>
+          </span>
+        </label>
+        <textarea id="dfy-desc" style="min-height:72px" placeholder="e.g. Fresh flowers and beautiful arrangements delivered same-day across London. Order online or visit our shop."></textarea>
+        <span id="dfy-desc-count" style="font-size:11px;color:var(--gray-400)">0 characters</span>
+        <div class="ai-writer" id="ai-writer-dfy-desc">
+          <button class="ai-writer-trigger" onclick="toggleAiWriter('dfy-desc')" id="ai-writer-dfy-desc-trigger">✦ Help me write this</button>
+          <div class="ai-writer-body" id="ai-writer-dfy-desc-body">
+            <label style="font-size:11px;font-weight:700;color:var(--ai);margin-bottom:4px;display:block">Describe your site in your own words</label>
+            <textarea class="ai-draft" id="ai-draft-dfy-desc" placeholder="e.g. I run a flower shop in London selling bouquets, arrangements and gifts for all occasions."></textarea>
+            <div class="ai-tones" id="ai-tones-dfy-desc">
+              <span style="font-size:11px;color:var(--gray-600);font-weight:600;align-self:center">Tone:</span>
+              <button class="tone-btn active" onclick="setTone('dfy-desc','professional')">Professional</button>
+              <button class="tone-btn" onclick="setTone('dfy-desc','friendly')">Friendly</button>
+              <button class="tone-btn" onclick="setTone('dfy-desc','concise')">Concise</button>
+              <button class="tone-btn" onclick="setTone('dfy-desc','casual')">Casual</button>
+            </div>
+            <button class="ai-generate-btn" id="ai-gen-dfy-desc-btn" onclick="generateWithAI('dfy-desc')">✨ Generate description</button>
+            <div class="ai-loading" id="ai-loading-dfy-desc">Writing your description...</div>
+            <div class="ai-error" id="ai-error-dfy-desc"></div>
+            <div class="ai-result" id="ai-result-dfy-desc">
+              <div class="ai-result-box" id="ai-result-dfy-desc-text"></div>
+              <div class="ai-result-actions">
+                <button class="ai-use-btn" onclick="useAiResultDfy('desc')">Use this description</button>
+                <button class="ai-retry-btn" onclick="generateWithAI('dfy-desc')">Try again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="dfy-keywords">Top keywords <span style="color:var(--gray-400);font-weight:400;font-size:11px">Optional — comma separated</span></label>
+        <input type="text" id="dfy-keywords" placeholder="e.g. florist London, same-day flower delivery, fresh bouquets"/>
+      </div>
+      <div class="form-group">
+        <label for="dfy-type">Site type <span style="color:var(--gray-400);font-weight:400;font-size:11px">Optional</span></label>
+        <select id="dfy-type">
+          <option value="LocalBusiness">Local Business</option>
+          <option value="WebApplication">Web App / SaaS</option>
+          <option value="Organization">Organisation / Agency</option>
+          <option value="Person">Personal / Portfolio</option>
+          <option value="Product">Product / E-commerce</option>
+        </select>
+      </div>
+    </div>
+    <div id="dfy-form-error" style="display:none;background:var(--danger-light);border:1px solid #F5B8B3;border-radius:var(--radius);padding:.75rem 1rem;font-size:13px;color:var(--danger);margin-top:.75rem"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goDfyStep(0)">← Back</button>
+    <button class="btn btn-primary" onclick="goDfyStep(2)">Generate my SEO files →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     DONE-FOR-YOU — A2: GENERATING
+═══════════════════════════════════════════════ -->
+<section class="step-section" id="step-dfy-2" aria-label="Generating your SEO files">
+
+  <div class="dfy-progress">
+    <div class="dfy-prog-step done" id="dfy-prog-1b"><div class="dfy-prog-dot">✓</div><div class="dfy-prog-label">Details</div></div>
+    <div class="dfy-prog-step active" id="dfy-prog-2b"><div class="dfy-prog-dot">2</div><div class="dfy-prog-label">Generating</div></div>
+    <div class="dfy-prog-step" id="dfy-prog-3b"><div class="dfy-prog-dot">3</div><div class="dfy-prog-label">Your files</div></div>
+    <div class="dfy-prog-step" id="dfy-prog-4b"><div class="dfy-prog-dot">4</div><div class="dfy-prog-label">Upload guide</div></div>
+  </div>
+
+  <div class="dfy-processing">
+    <div class="dfy-spinner"></div>
+    <div class="dfy-processing-title">Building your SEO files...</div>
+    <div class="dfy-processing-log" id="dfy-log">
+      ✓ Reading your site details<br>
+      <span id="dfy-log-2" style="opacity:.3">⏳ Writing meta tags and Open Graph...</span><br>
+      <span id="dfy-log-3" style="opacity:.3">⏳ Building sitemap.xml...</span><br>
+      <span id="dfy-log-4" style="opacity:.3">⏳ Creating robots.txt...</span><br>
+      <span id="dfy-log-5" style="opacity:.3">⏳ Generating JSON-LD schema...</span><br>
+      <span id="dfy-log-6" style="opacity:.3">⏳ Writing llms.txt for AI agents...</span><br>
+      <span id="dfy-log-7" style="opacity:.3">⏳ Finalising all files...</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     DONE-FOR-YOU — A3: DOWNLOAD YOUR ZIP
+═══════════════════════════════════════════════ -->
+<section class="step-section" id="step-dfy-3" aria-label="Download your SEO files">
+
+  <div class="dfy-progress">
+    <div class="dfy-prog-step done"><div class="dfy-prog-dot">✓</div><div class="dfy-prog-label">Details</div></div>
+    <div class="dfy-prog-step done"><div class="dfy-prog-dot">✓</div><div class="dfy-prog-label">Generating</div></div>
+    <div class="dfy-prog-step active"><div class="dfy-prog-dot">3</div><div class="dfy-prog-label">Download</div></div>
+  </div>
+
+  <h2 class="section-title">Your SEO files are ready ✅</h2>
+  <p class="section-sub">Download your zip file — it contains all 6 SEO files pre-filled with your site details. Then follow the 3 steps below to upload them to GitHub.</p>
+
+  <!-- ZIP DOWNLOAD CARD -->
+  <div class="card" style="text-align:center;padding:2rem 1.5rem;margin-bottom:1.25rem">
+    <div style="font-size:2.5rem;margin-bottom:.75rem">📦</div>
+    <div style="font-weight:800;font-size:1.1rem;color:var(--gray-900);margin-bottom:.4rem">seo-ready-files.zip</div>
+    <div style="font-size:12px;color:var(--gray-400);margin-bottom:1.25rem" id="dfy-zip-contents">6 files · ready to upload</div>
+    <button class="btn btn-primary" id="dfy-download-btn" onclick="downloadZip()" style="font-size:15px;padding:12px 32px">
+      ⬇ Download ZIP
+    </button>
+    <div style="font-size:11px;color:var(--gray-400);margin-top:.75rem">Free · no account needed · downloads instantly</div>
+  </div>
+
+  <!-- WHAT'S INSIDE -->
+  <div class="dfy-result-files" id="dfy-file-summary"></div>
+
+  <!-- 3-STEP UPLOAD GUIDE -->
+  <div class="visual-box" style="margin-top:1.25rem">
+    <div class="visual-box-title">How to upload — 3 steps, under 5 minutes total</div>
+
+    <div class="deploy-step" style="margin-bottom:8px">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>Open READ-ME-FIRST.txt and paste the two code blocks into your index.html</h4>
+        <p>Open the unzipped folder on your computer. Open <code>READ-ME-FIRST.txt</code> — it contains two blocks of code. Go to your GitHub repo, open <strong>index.html</strong>, click the pencil ✏ icon to edit, and paste both blocks just before the <code>&lt;/head&gt;</code> closing tag. Click <strong>Commit changes</strong>.</p>
+        <div class="step-visual"><p>This is the only step that requires editing. Everything else is just uploading new files.</p></div>
+      </div>
+    </div>
+
+    <div class="deploy-step" style="margin-bottom:8px">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>Upload the 4 remaining files to GitHub</h4>
+        <p>In your GitHub repo, click <strong>Add file → Upload files</strong>. Drag these 4 files from the unzipped folder into the upload area: <code>sitemap.xml</code>, <code>robots.txt</code>, <code>llms.txt</code>, and <code>_redirects</code> (Netlify users only — skip if you're not on Netlify). Click <strong>Commit changes</strong>.</p>
+        <div class="step-visual"><p>Do not upload <code>READ-ME-FIRST.txt</code> — that's just instructions for you, not a file your website needs.</p></div>
+      </div>
+    </div>
+
+    <div class="deploy-step" style="margin-bottom:0">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>Submit your sitemap to Google</h4>
+        <p>Follow these exact steps in Google Search Console:</p>
+        <ol style="margin:8px 0 0 16px;font-size:13px;color:var(--gray-600);line-height:2">
+          <li>Go to <a href="https://search.google.com/search-console" target="_blank" style="color:var(--brand);font-weight:600">search.google.com/search-console</a> and sign in with your Google account</li>
+          <li>Click <strong>Add property</strong> (top left, under the property dropdown)</li>
+          <li>Choose <strong>URL prefix</strong>, type your full website URL (e.g. <code>https://yoursite.com</code>), click <strong>Continue</strong></li>
+          <li>Google will ask you to verify ownership — the easiest method is <strong>HTML file</strong>: download the small file Google gives you, upload it to your GitHub repo the same way you uploaded the SEO files, then click <strong>Verify</strong></li>
+          <li>Once verified, look at the left sidebar and click <strong>Sitemaps</strong></li>
+          <li>In the "Add a new sitemap" box, type <code id="dfy-sitemap-url">yoursite.com/sitemap.xml</code> and click <strong>Submit</strong></li>
+          <li>You should see a green <strong>Success</strong> status appear — that means Google has received your sitemap and will begin indexing your site within 1–2 weeks</li>
+        </ol>
+        <div class="step-visual" style="margin-top:10px"><p>💡 You can come back to Search Console any time to check how many pages Google has indexed — look under <strong>Pages</strong> in the left sidebar.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DONE MESSAGE -->
+  <div class="card" style="margin-top:1.25rem;background:var(--brand-light);border-color:var(--gray-200)">
+    <div style="font-weight:800;font-size:14px;color:var(--brand);margin-bottom:5px">🎉 That's it — you're done!</div>
+    <div style="font-size:13px;color:var(--gray-600);line-height:1.6">
+      Once uploaded, your site has all the SEO fixes applied. Track your progress in <a href="https://search.google.com/search-console" target="_blank" style="color:var(--brand);font-weight:700">Google Search Console</a> — it shows which pages Google has indexed.
+    </div>
+  </div>
+
+  <div class="btn-row" style="justify-content:space-between;margin-top:1.25rem">
+    <button class="btn btn-secondary" onclick="goDfyStep(1)">← Back</button>
+    <button class="btn btn-primary" onclick="goDfyStep(1)">Start over for another site</button>
+  </div>
+
+  <p style="text-align:center;margin-top:1rem;font-size:12px;color:var(--gray-400)">
+    Want to understand what each fix does?
+    <button onclick="choosePath('diy');goStep(1)" style="background:none;border:none;color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:0">Switch to the guided walkthrough instead</button>
+  </p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     STEP 1 — TOOL SELECTOR
+═══════════════════════════════════════════════ -->
+<section class="step-section" id="step-1" aria-label="Select your AI website builder">
+
+  <h2 class="section-title">Which tool built your website?</h2>
+  <p class="section-sub">Select your builder. We show you exactly what SEO problems it creates and what to do.</p>
+
+  <!-- WHY IT MATTERS — plain language diagram -->
+  <div class="visual-box">
+    <div class="visual-box-title">Why AI-built sites are invisible to Google</div>
+    <svg viewBox="0 0 700 100" xmlns="http://www.w3.org/2000/svg" aria-label="Plain language diagram showing why AI-built sites don't appear in Google">
+      <defs>
+        <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#7BBFCC"/>
+        </marker>
+      </defs>
+      <rect x="10" y="10" width="148" height="80" rx="10" fill="#E0F2F7" stroke="#2A7F94" stroke-width="1.5"/>
+      <text x="84" y="42" text-anchor="middle" font-size="20">🏗</text>
+      <text x="84" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#2A7F94">You build a site</text>
+      <text x="84" y="79" text-anchor="middle" font-size="10" fill="#7BBFCC">Looks great to you</text>
+      <line x1="158" y1="50" x2="188" y2="50" stroke="#E4DAD4" stroke-width="2" marker-end="url(#arr)"/>
+      <rect x="190" y="10" width="148" height="80" rx="10" fill="#E0F2F7" stroke="#E4DAD4" stroke-width="1.5"/>
+      <text x="264" y="42" text-anchor="middle" font-size="20">🤖</text>
+      <text x="264" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#2A7F94">Google visits</text>
+      <text x="264" y="79" text-anchor="middle" font-size="10" fill="#7BBFCC">Tries to read it</text>
+      <line x1="338" y1="50" x2="368" y2="50" stroke="#E4DAD4" stroke-width="2" marker-end="url(#arr)"/>
+      <rect x="370" y="10" width="148" height="80" rx="10" fill="#FDECEA" stroke="#C0392B" stroke-width="1.5"/>
+      <text x="444" y="42" text-anchor="middle" font-size="20">😶</text>
+      <text x="444" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#C0392B">Sees nothing</text>
+      <text x="444" y="79" text-anchor="middle" font-size="10" fill="#C0392B">Page not indexed</text>
+      <line x1="518" y1="50" x2="548" y2="50" stroke="#E4DAD4" stroke-width="2" marker-end="url(#arr)"/>
+      <rect x="550" y="10" width="140" height="80" rx="10" fill="#E6F7F3" stroke="#1A7A5E" stroke-width="1.5"/>
+      <text x="620" y="42" text-anchor="middle" font-size="20">✅</text>
+      <text x="620" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#1A7A5E">SEO-Ready fixes it</text>
+      <text x="620" y="79" text-anchor="middle" font-size="10" fill="#1A7A5E">5 steps, no code</text>
+    </svg>
+  </div>
+
+  <!-- TOOL GRID -->
+  <div class="tool-grid">
+    <button class="tool-btn" onclick="selectTool('lovable')" id="tool-lovable">
+      <span class="tool-icon">💜</span><span class="tool-name">Lovable</span>
+      <span class="tool-type">React SPA</span><span class="tool-risk risk-high">High risk</span>
+    </button>
+    <button class="tool-btn" onclick="selectTool('bolt')" id="tool-bolt">
+      <span class="tool-icon">⚡</span><span class="tool-name">Bolt.new</span>
+      <span class="tool-type">React SPA</span><span class="tool-risk risk-high">High risk</span>
+    </button>
+    <button class="tool-btn" onclick="selectTool('v0')" id="tool-v0">
+      <span class="tool-icon">◆</span><span class="tool-name">v0.dev</span>
+      <span class="tool-type">React / Next</span><span class="tool-risk risk-med">Med risk</span>
+    </button>
+    <button class="tool-btn" onclick="selectTool('framer')" id="tool-framer">
+      <span class="tool-icon">◻</span><span class="tool-name">Framer</span>
+      <span class="tool-type">Proprietary JS</span><span class="tool-risk risk-med">Med risk</span>
+    </button>
+    <button class="tool-btn" onclick="selectTool('webflow')" id="tool-webflow">
+      <span class="tool-icon">🌊</span><span class="tool-name">Webflow</span>
+      <span class="tool-type">Static HTML</span><span class="tool-risk risk-low">Low risk</span>
+    </button>
+    <button class="tool-btn" onclick="selectTool('cursor')" id="tool-cursor">
+      <span class="tool-icon">🖱</span><span class="tool-name">Cursor / Other</span>
+      <span class="tool-type">Varies</span><span class="tool-risk risk-med">Varies</span>
+    </button>
+  </div>
+
+  <div class="problem-panel" id="problem-panel">
+    <div class="problem-card">
+      <div class="problem-card-label red">⚠ Problems found</div>
+      <div id="problem-tags"></div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-label green">✓ What this tool fixes</div>
+      <div id="fix-tags"></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="goStep(2)" id="btn-next-1" style="display:none">See my audit checklist →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STEP 2 — AUDIT CHECKLIST
+═══════════════════════════════════════════════ -->
+<section class="step-section" id="step-2" aria-label="SEO audit checklist">
+
+  <h2 class="section-title">Your SEO audit</h2>
+  <p class="section-sub">Answer each question honestly — we'll tell you what needs fixing and exactly how to do it.</p>
+
+  <!-- STAT PILLS -->
+  <div class="stat-row">
+    <div class="stat-pill"><span class="stat-num danger">93%</span><span class="stat-desc">of AI Mode searches<br>end without a click</span></div>
+    <div class="stat-pill"><span class="stat-num ai">33%</span><span class="stat-desc">of search activity<br>is now AI agents</span></div>
+    <div class="stat-pill"><span class="stat-num">8</span><span class="stat-desc">Google SEO<br>fixes below</span></div>
+    <div class="stat-pill"><span class="stat-num ai">5</span><span class="stat-desc">AI visibility<br>fixes below</span></div>
+  </div>
+
+  <!-- PROGRESS BARS -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem">
+    <div>
+      <p class="progress-label" id="progress-label-google">🔍 Google: 0 of 8</p>
+      <div class="progress-wrap"><div class="progress-bar" id="progress-bar-google"></div></div>
+    </div>
+    <div>
+      <p class="progress-label" id="progress-label-ai">🤖 AI Agents: 0 of 5</p>
+      <div class="progress-wrap"><div class="progress-bar" id="progress-bar-ai" style="background:var(--ai)"></div></div>
+    </div>
+  </div>
+
+  <div class="checklist-section-label label-google">🔍 Google Search — 8 items</div>
+  <div id="checklist-items"></div>
+
+  <div class="checklist-section-label label-ai">🤖 AI Agent Visibility — 5 items</div>
+  <div id="checklist-items-ai"></div>
+
+  <!-- SKIP GUARD — shown if user tries to proceed without answering -->
+  <div id="skip-warning" style="display:none;background:#FEF3C7;border:1px solid #f0a500;border-radius:var(--radius);padding:.85rem 1.1rem;margin-top:1rem;font-size:13px;color:#5a3e00">
+    <strong>⚠ You haven't answered any questions yet.</strong> Answer at least the 4 High impact items above so we know what needs fixing. You can skip the rest and come back.
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goStep(1)">← Back</button>
+    <button class="btn btn-primary" onclick="tryProceedFromAudit()">Get the fix code →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STEP 3 — CODE GENERATOR
+═══════════════════════════════════════════════ -->
+<section class="step-section" id="step-3" aria-label="SEO code generator">
+
+  <h2 class="section-title">Generate your SEO code</h2>
+  <p class="section-sub">Fill in your site details once — all 7 code files generate instantly. Copy each one into your project.</p>
+
+  <!-- HOW THIS WORKS + WHAT EACH FILE DOES -->
+  <div class="visual-box">
+    <div class="visual-box-title">📌 Each tab below generates one file — what it does and where it goes</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-top:4px">
+      <div style="background:var(--brand-light);border:1px solid var(--gray-200);border-radius:var(--radius);padding:.85rem 1rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><span style="font-size:16px">🔍</span><span style="font-size:10px;font-weight:700;color:var(--brand);background:rgba(174,174,178,.12);padding:2px 7px;border-radius:4px">Paste into index.html</span></div>
+        <div style="font-size:13px;font-weight:700;color:var(--gray-900);margin-bottom:3px">Head tags</div>
+        <div style="font-size:11px;color:var(--gray-600);line-height:1.5">Your title &amp; description — what people see in Google results</div>
+      </div>
+      <div style="background:var(--brand-light);border:1px solid var(--gray-200);border-radius:var(--radius);padding:.85rem 1rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><span style="font-size:16px">🏷</span><span style="font-size:10px;font-weight:700;color:var(--brand);background:rgba(174,174,178,.12);padding:2px 7px;border-radius:4px">Paste into index.html</span></div>
+        <div style="font-size:13px;font-weight:700;color:var(--gray-900);margin-bottom:3px">JSON-LD schema</div>
+        <div style="font-size:11px;color:var(--gray-600);line-height:1.5">Tells Google what type of business you are — can unlock rich results</div>
+      </div>
+      <div style="background:var(--brand-light);border:1px solid var(--gray-200);border-radius:var(--radius);padding:.85rem 1rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><span style="font-size:16px">🗺</span><span style="font-size:10px;font-weight:700;color:var(--brand);background:rgba(174,174,178,.12);padding:2px 7px;border-radius:4px">New file — root folder</span></div>
+        <div style="font-size:13px;font-weight:700;color:var(--gray-900);margin-bottom:3px">sitemap.xml</div>
+        <div style="font-size:11px;color:var(--gray-600);line-height:1.5">Tells Google every page on your site so nothing gets missed</div>
+      </div>
+      <div style="background:var(--brand-light);border:1px solid var(--gray-200);border-radius:var(--radius);padding:.85rem 1rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><span style="font-size:16px">🚦</span><span style="font-size:10px;font-weight:700;color:var(--brand);background:rgba(174,174,178,.12);padding:2px 7px;border-radius:4px">New file — root folder</span></div>
+        <div style="font-size:13px;font-weight:700;color:var(--gray-900);margin-bottom:3px">robots.txt</div>
+        <div style="font-size:11px;color:var(--gray-600);line-height:1.5">Signals to Google that it's welcome to crawl your site</div>
+      </div>
+      <div style="background:var(--ai-light);border:1px solid #b3cef5;border-radius:var(--radius);padding:.85rem 1rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><span style="font-size:16px">🤖</span><span style="font-size:10px;font-weight:700;color:var(--ai);background:rgba(26,79,138,.1);padding:2px 7px;border-radius:4px">New file — root folder</span></div>
+        <div style="font-size:13px;font-weight:700;color:var(--gray-900);margin-bottom:3px">llms.txt</div>
+        <div style="font-size:11px;color:var(--gray-600);line-height:1.5">Introduces your site to ChatGPT, Claude &amp; Perplexity so they cite you</div>
+      </div>
+      <div style="background:var(--gray-100);border:1px solid var(--gray-200);border-radius:var(--radius);padding:.85rem 1rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><span style="font-size:16px">🔗</span><span style="font-size:10px;font-weight:700;color:var(--gray-600);background:var(--gray-200);padding:2px 7px;border-radius:4px">If using Netlify</span></div>
+        <div style="font-size:13px;font-weight:700;color:var(--gray-900);margin-bottom:3px">_redirects</div>
+        <div style="font-size:11px;color:var(--gray-600);line-height:1.5">Stops visitors getting "Page not found" when visiting a URL directly. Only needed if you host on Netlify — the free hosting service we recommend.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIELD LEGEND -->
+  <div style="display:flex;gap:16px;align-items:center;margin-bottom:1rem;font-size:12px;color:var(--gray-600);flex-wrap:wrap">
+    <span><span style="color:var(--danger);font-weight:800;font-size:14px">*</span> <strong>Required</strong> — used in all 7 generated files</span>
+    <span style="color:var(--gray-300)">|</span>
+    <span><span style="background:var(--gray-100);border-radius:4px;padding:1px 6px;font-size:11px;color:var(--gray-600)">Optional</span> improves results but not essential to get started</span>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="site-name">Site / business name <span style="color:var(--danger)">*</span>
+          <span class="tooltip-wrap"><button class="tooltip-icon" tabindex="0">?</button>
+            <div class="tooltip-box"><strong>What to enter:</strong> The name of your website or business exactly as you want it to appear in Google results.<br><br>Example: <em>Bloom Florist London</em> or <em>Apex Web Studio</em></div>
+          </span>
+        </label>
+        <input type="text" id="site-name" placeholder="e.g. Bloom Florist London" oninput="generateCode()"/>
+      </div>
+      <div class="form-group">
+        <label for="site-url">Your domain <span style="color:var(--danger)">*</span>
+          <span class="tooltip-wrap"><button class="tooltip-icon" tabindex="0">?</button>
+            <div class="tooltip-box right"><strong>Where to find it:</strong> This is your website address — the URL you type into a browser to visit your site.<br><br>Example: <em>https://mysite.com</em><br><br>If you're still on Lovable hosting it looks like: <em>https://yourproject.lovable.app</em><br><br>Don't have a domain yet? Enter a placeholder and update it later.</div>
+          </span>
+        </label>
+        <input type="text" id="site-url" placeholder="https://yoursite.com" oninput="generateCode()"/>
+      </div>
+      <div class="form-group full">
+        <label for="page-title">Page title — the blue link shown in Google results <span style="color:var(--danger)">*</span> <span style="color:var(--gray-400);font-weight:400">(under 60 characters)</span>
+          <span class="tooltip-wrap"><button class="tooltip-icon" tabindex="0">?</button>
+            <div class="tooltip-box"><strong>What to write:</strong> A short sentence describing your site. It appears as the clickable blue link in Google search results.<br><br><strong>Good formula:</strong> [Brand name] — [What you do] + [Location or niche]<br><br>Example: <em>Bloom Florist London — Fresh Flowers &amp; Same-Day Delivery</em><br><br><strong>Where to check your current one:</strong> Google your site name and look at the blue link. If it says "Vite App" or is blank, it needs fixing.</div>
+          </span>
+        </label>
+        <input type="text" id="page-title" placeholder="e.g. Bloom Florist London — Fresh Flowers &amp; Same-Day Delivery" oninput="generateCode()"/>
+        <span id="title-count" style="font-size:11px;color:var(--gray-400)">0 characters</span>
+
+        <!-- AI WRITER: PAGE TITLE -->
+        <div class="ai-writer" id="ai-writer-title">
+          <button class="ai-writer-trigger" onclick="toggleAiWriter('title')" id="ai-writer-title-trigger">✦ Help me write this</button>
+          <div class="ai-writer-body" id="ai-writer-title-body">
+            <label style="font-size:11px;font-weight:700;color:var(--ai);margin-bottom:4px;display:block">Briefly describe your website in your own words</label>
+            <textarea class="ai-draft" id="ai-draft-title" placeholder="e.g. I run a flower shop in London. We sell bouquets and arrangements and offer same-day delivery."></textarea>
+            <div class="ai-tones" id="ai-tones-title">
+              <span style="font-size:11px;color:var(--gray-600);font-weight:600;align-self:center">Tone:</span>
+              <button class="tone-btn active" onclick="setTone('title','professional')">Professional</button>
+              <button class="tone-btn" onclick="setTone('title','friendly')">Friendly</button>
+              <button class="tone-btn" onclick="setTone('title','fun')">Fun</button>
+              <button class="tone-btn" onclick="setTone('title','concise')">Concise</button>
+              <button class="tone-btn" onclick="setTone('title','formal')">Formal</button>
+              <button class="tone-btn" onclick="setTone('title','casual')">Casual</button>
+            </div>
+            <button class="ai-generate-btn" id="ai-gen-title-btn" onclick="generateWithAI('title')">✨ Generate title</button>
+            <div class="ai-loading" id="ai-loading-title">Writing your title...</div>
+            <div class="ai-error" id="ai-error-title"></div>
+            <div class="ai-result" id="ai-result-title">
+              <div class="ai-result-box" id="ai-result-title-text"></div>
+              <div class="ai-result-actions">
+                <button class="ai-use-btn" onclick="useAiResult('title')">Use this title</button>
+                <button class="ai-retry-btn" onclick="generateWithAI('title')">Try again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label for="page-desc">Meta description — the sentence under your title in Google <span style="color:var(--danger)">*</span> <span style="color:var(--gray-400);font-weight:400">(140–160 characters)</span>
+          <span class="tooltip-wrap"><button class="tooltip-icon" tabindex="0">?</button>
+            <div class="tooltip-box"><strong>What to write:</strong> A 1–2 sentence pitch that makes someone want to click your link in Google. Think of it as your 5-second elevator pitch.<br><br><strong>Good formula:</strong> What you offer + who it's for + your key benefit or location.<br><br>Example: <em>Fresh flowers and bouquets delivered same-day across London. Order online or visit our shop.</em><br><br>Keep it under 160 characters or Google will cut it off mid-sentence.</div>
+          </span>
+        </label>
+        <textarea id="page-desc" placeholder="e.g. Fresh flowers and beautiful arrangements delivered same-day across London. Order online or visit our shop." oninput="generateCode()"></textarea>
+        <span id="desc-count" style="font-size:11px;color:var(--gray-400)">0 characters</span>
+
+        <!-- AI WRITER: META DESCRIPTION -->
+        <div class="ai-writer" id="ai-writer-desc">
+          <button class="ai-writer-trigger" onclick="toggleAiWriter('desc')" id="ai-writer-desc-trigger">✦ Help me write this</button>
+          <div class="ai-writer-body" id="ai-writer-desc-body">
+            <label style="font-size:11px;font-weight:700;color:var(--ai);margin-bottom:4px;display:block">Briefly describe your website in your own words</label>
+            <textarea class="ai-draft" id="ai-draft-desc" placeholder="e.g. I run a flower shop in London. We sell fresh flowers, bouquets and gifts for weddings, birthdays and all occasions."></textarea>
+            <div class="ai-tones" id="ai-tones-desc">
+              <span style="font-size:11px;color:var(--gray-600);font-weight:600;align-self:center">Tone:</span>
+              <button class="tone-btn active" onclick="setTone('desc','professional')">Professional</button>
+              <button class="tone-btn" onclick="setTone('desc','friendly')">Friendly</button>
+              <button class="tone-btn" onclick="setTone('desc','fun')">Fun</button>
+              <button class="tone-btn" onclick="setTone('desc','concise')">Concise</button>
+              <button class="tone-btn" onclick="setTone('desc','formal')">Formal</button>
+              <button class="tone-btn" onclick="setTone('desc','casual')">Casual</button>
+            </div>
+            <button class="ai-generate-btn" id="ai-gen-desc-btn" onclick="generateWithAI('desc')">✨ Generate description</button>
+            <div class="ai-loading" id="ai-loading-desc">Writing your description...</div>
+            <div class="ai-error" id="ai-error-desc"></div>
+            <div class="ai-result" id="ai-result-desc">
+              <div class="ai-result-box" id="ai-result-desc-text"></div>
+              <div class="ai-result-actions">
+                <button class="ai-use-btn" onclick="useAiResult('desc')">Use this description</button>
+                <button class="ai-retry-btn" onclick="generateWithAI('desc')">Try again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label for="keywords">Top 3 keywords <span style="background:var(--gray-100);border-radius:4px;padding:1px 6px;font-size:11px;color:var(--gray-600);font-weight:400">Optional</span> <span style="color:var(--gray-400);font-weight:400">— helps AI agents understand your topics (comma separated)</span>
+          <span class="tooltip-wrap"><button class="tooltip-icon" tabindex="0">?</button>
+            <div class="tooltip-box"><strong>What to enter:</strong> The 3 phrases someone would type into Google to find your site.<br><br><strong>How to find them:</strong> Think about what your customers search for — not what you call your service, but what they'd type.<br><br>Example for a flower shop:<br><em>florist London, same-day flower delivery, fresh bouquets London</em><br><br>Tip: Use Google's search bar — type your topic and look at the autocomplete suggestions for ideas.</div>
+          </span>
+        </label>
+        <input type="text" id="keywords" placeholder="e.g. florist London, same-day flower delivery, fresh bouquets" oninput="generateCode()"/>
+      </div>
+      <div class="form-group">
+        <label for="business-type">Site type <span style="background:var(--gray-100);border-radius:4px;padding:1px 6px;font-size:11px;color:var(--gray-600);font-weight:400">Optional</span>
+          <span class="tooltip-wrap"><button class="tooltip-icon" tabindex="0">?</button>
+            <div class="tooltip-box"><strong>What this does:</strong> Helps Google understand what category your site belongs to. Used in the JSON-LD structured data block.<br><br><strong>Which to pick:</strong><br>Selling products → E-commerce<br>Restaurant, shop, clinic → Local Business<br>App or software tool → Web App / SaaS<br>Company or agency → Organisation<br>Personal site or portfolio → Personal</div>
+          </span>
+        </label>
+        <select id="business-type" onchange="generateCode()">
+          <option value="LocalBusiness">Local Business</option>
+          <option value="WebApplication">Web App / SaaS</option>
+          <option value="Organization">Organisation / Agency</option>
+          <option value="Person">Personal / Portfolio</option>
+          <option value="Product">Product / E-commerce</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="locale">Primary country <span style="background:var(--gray-100);border-radius:4px;padding:1px 6px;font-size:11px;color:var(--gray-600);font-weight:400">Optional</span>
+          <span class="tooltip-wrap"><button class="tooltip-icon" tabindex="0">?</button>
+            <div class="tooltip-box right"><strong>What this does:</strong> Tells Google and social platforms which country your site is primarily aimed at. This affects how your link previews appear on LinkedIn and Facebook.<br><br>Pick the country where most of your customers or audience are based.</div>
+          </span>
+        </label>
+        <select id="locale" onchange="generateCode()">
+          <option value="en_IN">India</option>
+          <option value="en_US">United States</option>
+          <option value="en_GB">United Kingdom</option>
+          <option value="en_AU">Australia</option>
+          <option value="en_SG">Singapore</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="showTab('tab-meta')">Head tags</button>
+    <button class="tab-btn" onclick="showTab('tab-sitemap')">sitemap.xml</button>
+    <button class="tab-btn" onclick="showTab('tab-robots')">robots.txt</button>
+    <button class="tab-btn" onclick="showTab('tab-schema')">JSON-LD</button>
+    <button class="tab-btn" onclick="showTab('tab-redirects')">_redirects</button>
+    <button class="tab-btn" style="background:var(--ai-light);border-color:#b3cef5;color:var(--ai)" onclick="showTab('tab-llms')">llms.txt</button>
+    <button class="tab-btn" style="background:var(--ai-light);border-color:#b3cef5;color:var(--ai)" onclick="showTab('tab-aiplugin')">ai-plugin.json</button>
+  </div>
+
+  <div id="tab-meta" class="tab-content">
+    <div class="info-box"><strong>Paste inside the &lt;head&gt; tag</strong> of your main HTML file. In GitHub, open your index.html, click the pencil icon, paste before &lt;/head&gt;, then commit.</div>
+    <div class="snippet-block"><div class="snippet-header"><span>Paste inside &lt;head&gt; tag</span><button class="copy-btn" onclick="copySnippet('code-meta',this)">Copy</button></div><pre id="code-meta">Fill in your details above.</pre></div>
+  </div>
+  <div id="tab-sitemap" class="tab-content" style="display:none">
+    <div class="info-box"><strong>Create a new file</strong> called <code>sitemap.xml</code> in the root of your GitHub repo. Paste this content in. Then submit the URL to Google Search Console.</div>
+    <div class="snippet-block"><div class="snippet-header"><span>Save as sitemap.xml in project root</span><button class="copy-btn" onclick="copySnippet('code-sitemap',this)">Copy</button></div><pre id="code-sitemap">Fill in your details above.</pre></div>
+  </div>
+  <div id="tab-robots" class="tab-content" style="display:none">
+    <div class="info-box"><strong>Create a new file</strong> called <code>robots.txt</code> in the root of your GitHub repo. Three lines is all you need.</div>
+    <div class="snippet-block"><div class="snippet-header"><span>Save as robots.txt in project root</span><button class="copy-btn" onclick="copySnippet('code-robots',this)">Copy</button></div><pre id="code-robots">Fill in your details above.</pre></div>
+  </div>
+  <div id="tab-schema" class="tab-content" style="display:none">
+    <div class="info-box"><strong>Paste inside &lt;head&gt;</strong> after your meta tags. This tells Google and AI agents what your business is, who runs it, and what topics you cover — unlocking rich results in search.</div>
+    <div class="snippet-block"><div class="snippet-header"><span>Paste inside &lt;head&gt; tag (after meta tags)</span><button class="copy-btn" onclick="copySnippet('code-schema',this)">Copy</button></div><pre id="code-schema">Fill in your details above.</pre></div>
+  </div>
+  <div id="tab-redirects" class="tab-content" style="display:none">
+    <div class="info-box"><strong>Only needed if you host on Netlify.</strong> Netlify is the free hosting service we recommend in Step 4 — it connects directly to GitHub and automatically deploys your site every time you make a change. If you use it, create a file called <code>_redirects</code> (no file extension) in your project root. This single line stops visitors getting a "Page not found" error when they open a direct page URL like yoursite.com/about. If you're not using Netlify, skip this tab.</div>
+    <div class="snippet-block"><div class="snippet-header"><span>Save as _redirects in project root (no file extension)</span><button class="copy-btn" onclick="copySnippet('code-redirects',this)">Copy</button></div><pre id="code-redirects">/*    /index.html   200</pre></div>
+  </div>
+  <div id="tab-llms" class="tab-content" style="display:none">
+    <div class="info-box" style="background:var(--ai-light);border-color:#b3cef5;color:#1a3a6a"><strong>AI agents only.</strong> Create <code>llms.txt</code> in your project root. This is like a robots.txt but for ChatGPT, Claude, and Perplexity — it tells them who you are and what they can cite.</div>
+    <div class="snippet-block"><div class="snippet-header"><span>Save as llms.txt in project root</span><button class="copy-btn" onclick="copySnippet('code-llms',this)">Copy</button></div><pre id="code-llms">Fill in your details above.</pre></div>
+  </div>
+  <div id="tab-aiplugin" class="tab-content" style="display:none">
+    <div class="info-box" style="background:var(--ai-light);border-color:#b3cef5;color:#1a3a6a"><strong>Advanced — AI agents only.</strong> Create a folder called <code>.well-known</code> in your project root, then create <code>ai-plugin.json</code> inside it. This tells AI agents your site can be used as a callable tool.</div>
+    <div class="snippet-block"><div class="snippet-header"><span>Save as .well-known/ai-plugin.json</span><button class="copy-btn" onclick="copySnippet('code-aiplugin',this)">Copy</button></div><pre id="code-aiplugin">Fill in your details above.</pre></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goStep(2)">← Back</button>
+    <button class="btn btn-primary" onclick="goStep(4)">Deployment checklist →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STEP 4 — DEPLOYMENT
+═══════════════════════════════════════════════ -->
+<section class="step-section" id="step-4" aria-label="Deployment checklist">
+
+  <h2 class="section-title">Deploy and go live</h2>
+  <p class="section-sub">First, pick where you want to host your site — the steps will update to match.</p>
+
+  <!-- HOSTING SELECTOR -->
+  <div class="visual-box" style="margin-bottom:1.25rem">
+    <div class="visual-box-title">Where are you hosting your site?</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:8px" id="host-grid">
+
+      <button class="host-btn" onclick="selectHost('netlify')" id="host-netlify">
+        <div style="font-size:22px;margin-bottom:5px">🟢</div>
+        <div class="host-name">Netlify</div>
+        <div class="host-desc">Free · Recommended · Connects to GitHub automatically</div>
+        <div class="host-badge">Most popular</div>
+      </button>
+
+      <button class="host-btn" onclick="selectHost('vercel')" id="host-vercel">
+        <div style="font-size:22px;margin-bottom:5px">▲</div>
+        <div class="host-name">Vercel</div>
+        <div class="host-desc">Free · Great for v0.dev sites · Connects to GitHub</div>
+        <div class="host-badge host-badge-gray">Also popular</div>
+      </button>
+
+      <button class="host-btn" onclick="selectHost('ghpages')" id="host-ghpages">
+        <div style="font-size:22px;margin-bottom:5px">🐙</div>
+        <div class="host-name">GitHub Pages</div>
+        <div class="host-desc">Free · Built into GitHub · Best for plain HTML sites</div>
+        <div class="host-badge host-badge-gray">Simple option</div>
+      </button>
+
+      <button class="host-btn" onclick="selectHost('lovable')" id="host-lovable">
+        <div style="font-size:22px;margin-bottom:5px">💜</div>
+        <div class="host-name">Lovable Hosting</div>
+        <div class="host-desc">Staying on Lovable's built-in hosting for now</div>
+        <div class="host-badge host-badge-gray">Lovable users</div>
+      </button>
+
+      <button class="host-btn" onclick="selectHost('other')" id="host-other">
+        <div style="font-size:22px;margin-bottom:5px">🔧</div>
+        <div class="host-name">Something else</div>
+        <div class="host-desc">Already have hosting — just need the SEO steps</div>
+        <div class="host-badge host-badge-gray">Already hosted</div>
+      </button>
+
+    </div>
+    <div id="host-not-chosen" style="margin-top:10px;font-size:12px;color:var(--gray-400)">← Select your hosting platform above to see your personalised steps</div>
+  </div>
+
+  <!-- DEPLOYMENT FLOW DIAGRAM — updates per host -->
+  <div class="visual-box" id="deploy-diagram" style="display:none">
+    <div class="visual-box-title" id="deploy-diagram-title">Your deployment pipeline</div>
+    <div id="deploy-diagram-body"></div>
+  </div>
+
+  <div id="deploy-steps"></div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goStep(3)">← Back</button>
+    <button class="btn btn-primary" onclick="goStep(5)">See my SEO score →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STEP 5 — SCORECARD
+═══════════════════════════════════════════════ -->
+<section class="step-section" id="step-5" aria-label="SEO scorecard">
+
+  <h2 class="section-title">Your SEO scorecard</h2>
+  <p class="section-sub">Your progress across Google search and AI agent visibility.</p>
+
+  <!-- BEFORE / AFTER VISUAL -->
+  <div class="before-after">
+    <div class="ba-box before">
+      <div class="ba-label before">Before SEO-Ready</div>
+      <div style="font-size:11px;line-height:1.7;color:#922B21">
+        ✗ Googlebot sees empty page<br>
+        ✗ No title tag or description<br>
+        ✗ No sitemap — pages undiscovered<br>
+        ✗ AI agents can't read your content<br>
+        ✗ Zero search visibility
+      </div>
+    </div>
+    <div class="ba-arrow">→</div>
+    <div class="ba-box after">
+      <div class="ba-label after">After SEO-Ready</div>
+      <div style="font-size:11px;line-height:1.7;color:#1A5F70">
+        ✓ Pre-rendered HTML for crawlers<br>
+        ✓ Unique title + description per page<br>
+        ✓ Sitemap submitted to Google<br>
+        ✓ llms.txt for AI agent visibility<br>
+        ✓ Indexed and discoverable
+      </div>
+    </div>
+  </div>
+
+  <div class="combined-score-row">
+    <span>Overall score (Google + AI combined)</span>
+    <strong id="combined-score">— / 13</strong>
+  </div>
+
+  <div class="score-split">
+    <div class="score-split-card">
+      <div class="score-split-label google">🔍 Google Search</div>
+      <div class="split-num google" id="google-split-num">0 / 8</div>
+      <div style="font-size:11px;color:var(--gray-400)">items complete</div>
+      <div class="split-bar-wrap"><div class="split-bar google" id="google-split-bar"></div></div>
+    </div>
+    <div class="score-split-card">
+      <div class="score-split-label ai">🤖 AI Agent Visibility</div>
+      <div class="split-num ai" id="ai-split-num">0 / 5</div>
+      <div style="font-size:11px;color:var(--gray-400)">items complete</div>
+      <div class="split-bar-wrap"><div class="split-bar ai" id="ai-split-bar"></div></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:13px;font-weight:800;margin-bottom:.75rem;color:var(--gray-900)">Item by item breakdown</h3>
+  <div class="score-grid" id="score-breakdown"></div>
+
+  <div class="card" style="margin-top:1.5rem;background:var(--brand-light);border-color:#E8A060">
+    <div style="font-weight:800;font-size:14px;color:var(--brand);margin-bottom:6px">One last step — tell Google you exist</div>
+    <div style="font-size:13px;color:var(--gray-600)">
+      Go to <a href="https://search.google.com/search-console" target="_blank" style="color:var(--brand);font-weight:700">Google Search Console</a>, add your site, verify ownership, and submit your sitemap URL (e.g. https://yoursite.com/sitemap.xml). Without this step it can take weeks for Google to find you.
+    </div>
+  </div>
+
+  <div class="btn-row" style="justify-content:center;margin-top:1.5rem">
+    <button class="btn btn-secondary" onclick="goStep(1)">Start over for another site</button>
+  </div>
+</section>
+
+</main>
+<footer><p>SEO-Ready — free forever. Built as static HTML — crawlable by Google from day one.</p></footer>
+
+<script>
+  var TOOLS = {
+    lovable:{name:'Lovable',problems:['Client-side rendering (SPA)','No meta title or description','No sitemap.xml file','No robots.txt file','SPA routing causes 404s'],fixes:['Enable Netlify Prerender extension','Add meta tags via code generator','Create sitemap.xml + robots.txt','Add _redirects file for routing']},
+    bolt:{name:'Bolt.new',problems:['Client-side rendering (SPA)','No meta tags generated','No sitemap or robots.txt','SPA routing issues'],fixes:['Enable Netlify Prerender extension','Add meta tags via code generator','Create sitemap.xml + robots.txt','Add _redirects file for routing']},
+    v0:{name:'v0.dev',problems:['SPA if not using Next.js SSR','Meta tags often missing','No sitemap by default'],fixes:['Configure Next.js static export OR use Netlify Prerender','Add meta tags via code generator','Create sitemap.xml']},
+    framer:{name:'Framer',problems:['Meta descriptions often blank','Structured data missing','Limited sitemap control'],fixes:['Fill in SEO fields in Framer settings','Add JSON-LD schema block','Submit sitemap to Search Console']},
+    webflow:{name:'Webflow',problems:['Meta descriptions often left blank','Structured data missing','Needs Search Console setup'],fixes:['Add meta descriptions per page','Add JSON-LD schema block','Submit sitemap to Google + Bing']},
+    cursor:{name:'Cursor / Other',problems:['Depends on framework chosen','React SPA = high risk','Plain HTML = mostly fine'],fixes:['Check your HTML source for div#root','If SPA: use Netlify Prerender','Add meta tags, sitemap, robots.txt']}
+  };
+
+  var CHECKLIST = [
+    {id:'prerender',label:'Pre-rendering',impact:'high',
+     question:'When you visit your site and view the page source (right-click → View Page Source), do you see your actual text content — headlines, paragraphs, descriptions?',
+     yes:'Your content is visible to Google. Pre-rendering is working.',
+     no:'<strong>Action needed.</strong> Your content is hidden from Google.<ol><li>Log into <strong>Netlify</strong> → your site → <strong>Extensions</strong></li><li>Search "Prerender" → click Enable</li><li>That\'s it — no code changes needed</li></ol>',
+     unsure:'<strong>How to check:</strong><ol><li>Open your site in a browser</li><li>Right-click anywhere on the page</li><li>Click <strong>View Page Source</strong></li><li>Do you see your headline and description text in there? If yes → click Yes. If the page looks nearly empty → click No.</li></ol>'},
+    {id:'meta-title',label:'Page title',impact:'high',
+     question:'Does your site have a specific title that describes it? (Search Google for your site name — does a proper title appear as the blue link, not something generic like "Vite App" or "React App"?)',
+     yes:'Your page title is set. Google can show it in search results.',
+     no:'<strong>Action needed.</strong> Add a title tag.<ol><li>Go to Step 3 → fill in your details → copy the <strong>Head tags</strong> block</li><li>In GitHub, open your <code>index.html</code> and paste it inside the &lt;head&gt; section</li></ol>',
+     unsure:'<strong>How to check:</strong><ol><li>Go to Google and type: <code>site:yourwebsiteurl.com</code></li><li>If your site appears, look at the blue link title</li><li>If it says "Vite App", "React App", or your site name → click No. If it shows a real descriptive title → click Yes.</li></ol>'},
+    {id:'meta-desc',label:'Meta description',impact:'high',
+     question:'Under your site\'s title in Google search results, is there a meaningful sentence describing what your site does? (Not just a random snippet of text pulled from the page.)',
+     yes:'Your meta description is set. Visitors can see what your site is about before clicking.',
+     no:'<strong>Action needed.</strong> Add a meta description.<ol><li>Go to Step 3 → fill in your Page Description</li><li>Copy the Head tags block and paste it into your <code>index.html</code> inside &lt;head&gt;</li></ol>',
+     unsure:'<strong>How to check:</strong><ol><li>Search for your site on Google</li><li>Look at the grey text below the blue title link</li><li>Does it describe your site clearly? Yes → click Yes. Random text or nothing → click No.</li></ol>'},
+    {id:'sitemap',label:'Sitemap',impact:'high',
+     question:'Does your sitemap exist? Try opening: yoursite.com/sitemap.xml in your browser. Do you see an XML file with your page URLs listed?',
+     yes:'Your sitemap exists. Make sure you\'ve submitted it to Google Search Console.',
+     no:'<strong>Action needed.</strong> Create a sitemap.<ol><li>Go to Step 3 → copy the <strong>sitemap.xml</strong> tab content</li><li>In GitHub: click Add file → Create new file → name it <code>sitemap.xml</code></li><li>Paste the content and commit</li><li>Submit the URL in Google Search Console</li></ol>',
+     unsure:'<strong>How to check:</strong><ol><li>In your browser address bar, type your website URL then add <code>/sitemap.xml</code></li><li>Example: <code>https://yoursite.com/sitemap.xml</code></li><li>If you see a page full of URLs → click Yes. If you get a "Not Found" error → click No.</li></ol>'},
+    {id:'robots',label:'robots.txt',impact:'med',
+     question:'Does your robots.txt exist? Try opening: yoursite.com/robots.txt in your browser. Do you see a short text file?',
+     yes:'Your robots.txt is in place. Google knows it\'s welcome.',
+     no:'<strong>Action needed.</strong> Create a robots.txt.<ol><li>Go to Step 3 → copy the <strong>robots.txt</strong> content</li><li>In GitHub: create a new file called <code>robots.txt</code> in your root folder</li><li>Paste and commit</li></ol>',
+     unsure:'<strong>How to check:</strong><ol><li>In your browser, type your website URL then add <code>/robots.txt</code></li><li>Example: <code>https://yoursite.com/robots.txt</code></li><li>If you see a short text file → click Yes. If you get an error → click No.</li></ol>'},
+    {id:'og-tags',label:'Social sharing preview',impact:'med',
+     question:'When you share your website link on WhatsApp or LinkedIn, does a proper preview card appear with your site title and a description?',
+     yes:'Your Open Graph tags are working. Your link looks good when shared.',
+     no:'<strong>Action needed.</strong> Add Open Graph tags.<ol><li>Go to Step 3 → copy the <strong>Head tags</strong> block (it includes OG tags)</li><li>Paste inside your <code>&lt;head&gt;</code> tag in your HTML file</li><li>Test it after deploying at <strong>opengraph.xyz</strong></li></ol>',
+     unsure:'<strong>How to check:</strong><ol><li>Copy your website URL</li><li>Paste it into a WhatsApp message or LinkedIn post (don\'t send it)</li><li>Does a preview card appear with a title and description? Yes → click Yes. Blank or broken preview → click No.</li></ol>'},
+    {id:'schema',label:'Business info for Google',impact:'med',
+     question:'Does Google know what type of business or website you are? (In Google Search Console, do you see rich results or structured data detected for your site?)',
+     yes:'Structured data is present. Google understands your business type.',
+     no:'<strong>Action needed.</strong> Add a JSON-LD block — it tells Google what your business is.<ol><li>Go to Step 3 → copy the <strong>JSON-LD</strong> tab content</li><li>Paste it inside your <code>&lt;head&gt;</code> tag in your HTML file</li></ol>',
+     unsure:'<strong>Skip this and click No</strong> — unless you have already added structured data manually. Most AI-built sites don\'t have this. The fix is quick: just use the code generator in Step 3.'},
+    {id:'headings',label:'Page heading',impact:'low',
+     question:'Does your page have one clear main headline? (The biggest text on the page that describes what your site is about.)',
+     yes:'Your main heading is in place. Google can understand the page topic.',
+     no:'<strong>Action needed.</strong> Make sure your page has one clear main heading — it should be the largest text on the page and describe what you do. In your HTML, this should be an <code>&lt;h1&gt;</code> tag.',
+     unsure:'<strong>How to check:</strong><ol><li>Look at your website homepage</li><li>Is there one large headline that describes what your site is about?</li><li>If yes → click Yes. If the page has no clear headline, or has many equally-sized titles → click No.</li></ol>'}
+  ];
+
+  var CHECKLIST_AI = [
+    {id:'llms-txt',label:'llms.txt file',impact:'ai',
+     question:'Does your llms.txt file exist? Try opening: yoursite.com/llms.txt in your browser.',
+     yes:'Your llms.txt is live. AI agents like Claude and ChatGPT can identify your site.',
+     no:'<strong>Action needed.</strong> Create an llms.txt file.<ol><li>Go to Step 3 → copy the <strong>llms.txt</strong> tab content</li><li>In GitHub: create a new file called <code>llms.txt</code> in your root folder</li><li>Paste and commit</li></ol>',
+     unsure:'<strong>How to check:</strong><ol><li>In your browser, type your website URL then add <code>/llms.txt</code></li><li>If you see a plain text file → click Yes. If you get an error → click No (you need to create it).</li></ol>'},
+    {id:'bing-submit',label:'Bing submission',impact:'ai',
+     question:'Have you submitted your site to Bing Webmaster Tools? (ChatGPT and Microsoft Copilot use Bing, not Google.)',
+     yes:'You\'re indexed on Bing. ChatGPT and Copilot can find and cite your site.',
+     no:'<strong>Action needed — takes 5 minutes.</strong><ol><li>Go to <strong>bing.com/webmasters</strong></li><li>Sign in with any Microsoft account (free)</li><li>Click <strong>Add a site</strong> and enter your URL</li><li>Submit your sitemap URL (yoursite.com/sitemap.xml)</li></ol>',
+     unsure:'If you haven\'t specifically gone to Bing Webmaster Tools and added your site, the answer is No. Click No and follow the steps — it takes 5 minutes.'},
+    {id:'plain-content',label:'Content without JavaScript',impact:'ai',
+     question:'If you turn off JavaScript in your browser and reload your site, can you still read your main content — headlines, descriptions, key information?',
+     yes:'Your content loads without JavaScript. AI agents can read and cite it.',
+     no:'<strong>Action needed.</strong> This means AI agents cannot read your content. The fix is enabling pre-rendering (see the first item in the Google section above) — once that\'s done, your content will be readable.',
+     unsure:'<strong>How to check:</strong><ol><li>In Chrome, press F12 to open DevTools</li><li>Press F1 to open Settings</li><li>Scroll to find <strong>Disable JavaScript</strong> and tick it</li><li>Reload your page — can you still read your content?</li><li>Remember to untick JavaScript when done</li></ol>'},
+    {id:'author-entity',label:'Author or organisation info',impact:'ai',
+     question:'Does your website clearly state who runs it — your business name, a person\'s name, or an organisation? Is this visible on the page and in your site\'s code?',
+     yes:'Your entity information is present. AI agents can attribute content to a real source.',
+     no:'<strong>Action needed.</strong> Add organisation info to your structured data.<ol><li>Go to Step 3 → copy the <strong>JSON-LD</strong> block</li><li>It includes an "author" and "sameAs" field — fill in your real name and LinkedIn URL</li><li>Paste it into your HTML head section</li></ol>',
+     unsure:'If your site doesn\'t have an About page, a visible business name, or any ownership information — click No. AI agents are less likely to cite anonymous sites.'},
+    {id:'aiplugin',label:'AI agent plugin file',impact:'ai',
+     question:'Have you created an ai-plugin.json file? (This is optional — it makes your site callable as a tool by AI agents.)',
+     yes:'Your ai-plugin.json is live. AI agents can interact with your site as a tool.',
+     no:'<strong>Optional but recommended.</strong> This is an advanced step — skip it if you\'re just getting started.<ol><li>Go to Step 3 → copy the <strong>ai-plugin.json</strong> content</li><li>In GitHub: create a folder called <code>.well-known</code></li><li>Inside it, create <code>ai-plugin.json</code> and paste the content</li></ol>',
+     unsure:'If you haven\'t done this before, the answer is No. It\'s optional — complete the other items first.'}
+  ];
+
+  var selectedHost = null;
+
+  var DEPLOY_STEPS = {
+
+    netlify: [
+      {title:'Push your SEO files to GitHub',desc:'Add the files from Step 3 to your GitHub repo. Paste the head tags and JSON-LD into index.html. Create sitemap.xml, robots.txt, llms.txt, and _redirects as separate new files in the root folder.',visual:'In GitHub: click <strong>Add file → Create new file</strong> for each new file. For index.html: open it, click the pencil icon, paste your additions before &lt;/head&gt;, then click <strong>Commit changes</strong>.'},
+      {title:'Sign up for Netlify (free)',desc:'Go to <a href="https://netlify.com" target="_blank">netlify.com</a> and sign up free using your GitHub account. Netlify is a hosting platform that connects directly to GitHub and publishes your site automatically every time you push a change.',visual:'No credit card needed. The free plan covers everything you need to start.'},
+      {title:'Connect your GitHub repo to Netlify',desc:'In Netlify: click <strong>Add new site → Import existing project → GitHub</strong>. Select your repo from the list.',visual:'Build command: <code>npm run build</code> &nbsp;|&nbsp; Publish directory: <code>dist</code><br>For plain HTML sites: leave build command blank, publish directory: <code>/</code>'},
+      {title:'Enable Netlify Prerender — critical for React sites',desc:'In your Netlify dashboard: click your site → <strong>Extensions</strong> → search "Prerender" → click Enable. This is the single most important fix — it makes Googlebot see your real content instead of a blank page.',visual:'Once enabled, Google crawlers receive full HTML. Your real users still get the fast JavaScript version. No code changes needed.'},
+      {title:'Add your custom domain',desc:'In Netlify: <strong>Domain settings → Add custom domain</strong>. Type your domain name. Then in your domain registrar (GoDaddy, Namecheap etc.), update the DNS nameservers to point to Netlify. Free HTTPS is automatic.',visual:'DNS changes take 10 minutes to 48 hours to fully propagate worldwide. Netlify shows a green padlock when HTTPS is active.'},
+      {title:'Set up Google Search Console',desc:'Go to <a href="https://search.google.com/search-console" target="_blank">Google Search Console</a> → Add property → enter your domain → verify via DNS. Then go to <strong>Sitemaps</strong> → type <code>sitemap.xml</code> → Submit.',visual:'Without this step, Google may take weeks to find your site on its own. This tells it to come immediately.'},
+      {title:'Request indexing for your key pages',desc:'In Search Console → <strong>URL Inspection</strong> → paste your homepage URL → click <strong>Request Indexing</strong>. Repeat for your top 3–5 pages.',visual:'Google typically indexes within 1–2 weeks. Search <code>site:yoursite.com</code> in Google to check which pages are indexed.'},
+      {title:'Submit to Bing (feeds ChatGPT + Copilot)',desc:'Go to <a href="https://www.bing.com/webmasters" target="_blank">bing.com/webmasters</a> → add your site → submit your sitemap URL. Bing powers ChatGPT browsing and Microsoft Copilot.',visual:'Takes 5 minutes. Without this, AI agents that use Bing as their data source cannot find or cite your site.',ai:true},
+      {title:'Upload llms.txt and verify it\'s live',desc:'Confirm your llms.txt file is in the root of your GitHub repo and accessible at yoursite.com/llms.txt.',visual:'Open that URL in your browser. You should see plain text. If you get a 404, check the file is in the root folder (not a subfolder) and committed.',ai:true},
+      {title:'Monitor AI citation visibility',desc:'After 2–4 weeks, search for your brand in ChatGPT, Perplexity, and Claude. Check if your site appears.',visual:'For tracking: <a href="https://www.otterly.ai" target="_blank">Otterly.ai</a> or <a href="https://www.profound.ai" target="_blank">Profound</a> show how often AI tools mention your brand.',ai:true}
+    ],
+
+    vercel: [
+      {title:'Push your SEO files to GitHub',desc:'Add the files from Step 3 to your GitHub repo. Paste the head tags and JSON-LD into index.html. Create sitemap.xml, robots.txt, and llms.txt as new files in the root folder. Note: skip the _redirects file — Vercel uses a different format.',visual:'In GitHub: click <strong>Add file → Create new file</strong> for each new file. For index.html: open it, click the pencil icon, paste your additions before &lt;/head&gt;, then commit.'},
+      {title:'Sign up for Vercel (free)',desc:'Go to <a href="https://vercel.com" target="_blank">vercel.com</a> and sign up free using your GitHub account. Vercel is the company behind Next.js and the native home of v0.dev — it\'s excellent for React and Next.js sites.',visual:'No credit card needed. The free Hobby plan covers personal and small projects.'},
+      {title:'Import your GitHub repo into Vercel',desc:'In Vercel: click <strong>Add New → Project</strong> → select your GitHub repo. Vercel auto-detects React/Next.js and sets the right build settings.',visual:'Vercel auto-configures build settings for most frameworks. For plain HTML: set output directory to <code>/</code>. Your site goes live in under 2 minutes.'},
+      {title:'Fix SPA routing with vercel.json',desc:'React sites on Vercel need a routing fix. Create a file called <code>vercel.json</code> in your project root with this content and commit it.',visual:'<code>{"rewrites":[{"source":"/(.*)", "destination":"/"}]}</code><br>This is the Vercel equivalent of the Netlify _redirects file.'},
+      {title:'Enable pre-rendering for React sites',desc:'Vercel has built-in Edge Network that handles some pre-rendering, but for full Googlebot compatibility: in Vercel dashboard → your project → <strong>Settings → Functions</strong> → enable Edge Functions. Or migrate to Next.js for automatic server-side rendering.',visual:'v0.dev sites using Next.js get pre-rendering automatically. Plain React (Vite) sites on Vercel still benefit from adding a prerender service.'},
+      {title:'Add your custom domain',desc:'In Vercel: <strong>Project → Settings → Domains → Add</strong>. Enter your domain. Then update your domain registrar DNS to point to Vercel. Free HTTPS is automatic.',visual:'DNS propagation takes 10 minutes to 48 hours. Vercel shows a green checkmark when your domain is live.'},
+      {title:'Set up Google Search Console',desc:'Go to <a href="https://search.google.com/search-console" target="_blank">Google Search Console</a> → Add property → verify via DNS → go to <strong>Sitemaps</strong> → submit <code>sitemap.xml</code>.',visual:'Without this step Google may take weeks to discover your site on its own.'},
+      {title:'Request indexing for key pages',desc:'In Search Console → <strong>URL Inspection</strong> → paste your homepage URL → click <strong>Request Indexing</strong>. Repeat for top pages.',visual:'Search <code>site:yoursite.com</code> in Google to check which pages are indexed.'},
+      {title:'Submit to Bing (feeds ChatGPT + Copilot)',desc:'Go to <a href="https://www.bing.com/webmasters" target="_blank">bing.com/webmasters</a> → add your site → submit your sitemap.',visual:'Takes 5 minutes. ChatGPT browsing and Copilot use Bing — not Google.',ai:true},
+      {title:'Upload llms.txt and verify it\'s live',desc:'Confirm llms.txt is in your root folder and accessible at yoursite.com/llms.txt.',visual:'Open that URL in your browser — you should see plain text.',ai:true}
+    ],
+
+    ghpages: [
+      {title:'Push your SEO files to GitHub',desc:'Add the files from Step 3 to your GitHub repo. Paste the head tags and JSON-LD into index.html. Create sitemap.xml, robots.txt, and llms.txt in the root folder. Skip the _redirects file — it\'s not used by GitHub Pages.',visual:'In GitHub: click <strong>Add file → Create new file</strong>. For index.html changes: open it, click the pencil icon, paste before &lt;/head&gt;, then commit.'},
+      {title:'Enable GitHub Pages',desc:'In your GitHub repo: go to <strong>Settings → Pages</strong>. Under "Source", select <strong>Deploy from a branch</strong>. Select the <strong>main</strong> branch and <strong>/ (root)</strong> folder. Click Save.',visual:'Your site will be live within a few minutes at: <code>yourusername.github.io/your-repo-name</code>. GitHub Pages is completely free with no limits for public repos.'},
+      {title:'Fix SPA routing (React sites only)',desc:'GitHub Pages doesn\'t support SPA routing natively. Create a file called <code>404.html</code> in your root folder — copy the contents of your index.html into it exactly. This tricks GitHub Pages into loading your app on any URL.',visual:'This is a known workaround for React apps on GitHub Pages. For plain HTML sites, skip this step — routing works normally.'},
+      {title:'Add a custom domain (optional)',desc:'In GitHub repo: <strong>Settings → Pages → Custom domain</strong>. Enter your domain. In your domain registrar, add a CNAME record pointing to <code>yourusername.github.io</code>. Free HTTPS activates automatically.',visual:'Without a custom domain your site lives at yourusername.github.io/repo-name — fine to start, but a real domain looks more professional and helps SEO.'},
+      {title:'Set up Google Search Console',desc:'Go to <a href="https://search.google.com/search-console" target="_blank">Google Search Console</a> → Add property → verify via DNS or by uploading a verification file to your repo → submit <code>sitemap.xml</code>.',visual:'Use the HTML file verification method: download the file Google provides, add it to your repo root, commit it, then verify.'},
+      {title:'Request indexing for key pages',desc:'In Search Console → <strong>URL Inspection</strong> → paste your homepage URL → click <strong>Request Indexing</strong>.',visual:'Search <code>site:yoursite.com</code> in Google after a week to see what\'s indexed.'},
+      {title:'Submit to Bing (feeds ChatGPT + Copilot)',desc:'Go to <a href="https://www.bing.com/webmasters" target="_blank">bing.com/webmasters</a> → add your site → submit sitemap.',visual:'Takes 5 minutes. ChatGPT browsing and Copilot use Bing.',ai:true},
+      {title:'Upload llms.txt and verify',desc:'Confirm llms.txt is in your root folder. Visit yoursite.com/llms.txt to confirm it loads.',visual:'If you get a 404, check the file is committed to the root of your repo.',ai:true}
+    ],
+
+    lovable: [
+      {title:'Add your SEO files inside Lovable',desc:'You\'re staying on Lovable hosting — that\'s fine. You can still add SEO files from inside Lovable. Prompt Lovable to add the head tags and JSON-LD block into your index.html, and to create sitemap.xml, robots.txt, and llms.txt files.',visual:'Example prompt for Lovable: <em>"Add these meta tags into the head section of index.html: [paste your generated head tags]. Also create a sitemap.xml file in the root with this content: [paste]."</em>'},
+      {title:'Connect your Lovable project to GitHub',desc:'In Lovable: <strong>Settings → Connectors → GitHub → Connect project</strong>. This exports your code to GitHub. From there you can also deploy to Netlify if you want to reduce Lovable credit usage in future.',visual:'Once connected, every change in Lovable syncs to GitHub automatically. This gives you a backup and the option to move hosting later.'},
+      {title:'Verify your SEO files are live',desc:'Visit yoursite.lovable.app/sitemap.xml and yoursite.lovable.app/robots.txt in your browser. You should see the file contents — not a 404 error.',visual:'If you see 404s, the files weren\'t created correctly. Go back to Lovable and check they exist in the root of your project.'},
+      {title:'Set up Google Search Console',desc:'Go to <a href="https://search.google.com/search-console" target="_blank">Google Search Console</a> → Add property → enter your Lovable URL → verify via HTML file method (upload a small verification file via Lovable prompt).',visual:'Once verified: Sitemaps → enter <code>sitemap.xml</code> → Submit. Google will now actively crawl your site.'},
+      {title:'Request indexing for key pages',desc:'In Search Console → <strong>URL Inspection</strong> → paste your homepage URL → click <strong>Request Indexing</strong>.',visual:'Google typically indexes within 1–2 weeks.'},
+      {title:'Submit to Bing (feeds ChatGPT + Copilot)',desc:'Go to <a href="https://www.bing.com/webmasters" target="_blank">bing.com/webmasters</a> → add your Lovable site URL → submit sitemap.',visual:'5 minutes. Doubles your AI agent discoverability.',ai:true},
+      {title:'Upload llms.txt via Lovable',desc:'Prompt Lovable to create an llms.txt file in the root of your project. Verify it works at yoursite.lovable.app/llms.txt.',visual:'Example prompt: <em>"Create a file called llms.txt in the root of this project with this content: [paste your generated llms.txt]"</em>',ai:true}
+    ],
+
+    other: [
+      {title:'Add your SEO files to your site',desc:'Add the generated files from Step 3 to wherever your site is hosted. Paste the head tags and JSON-LD into your main HTML file. Upload sitemap.xml, robots.txt, and llms.txt to the root of your site (so they\'re accessible at yoursite.com/sitemap.xml etc.).',visual:'How you upload depends on your hosting. Most hosts have a file manager in their dashboard, or accept FTP uploads. Check your host\'s documentation for "how to upload files".'},
+      {title:'Fix SPA routing if you have a React site',desc:'If your site was built with Lovable, Bolt, or any React framework, you need to configure your host to serve index.html for all routes. Every host has a different way to do this.',visual:'Common methods: Apache = add a <code>.htaccess</code> file | Nginx = edit your server config | AWS S3 = set your error document to index.html | Check your hosting provider\'s docs for "SPA routing" or "single page app redirect".'},
+      {title:'Set up Google Search Console',desc:'Go to <a href="https://search.google.com/search-console" target="_blank">Google Search Console</a> → Add property → enter your domain → verify ownership → submit your sitemap.xml URL.',visual:'Verification options: upload an HTML file to your site root, add a DNS TXT record, or add a meta tag to your homepage head.'},
+      {title:'Request indexing for key pages',desc:'In Search Console → <strong>URL Inspection</strong> → paste your homepage URL → click <strong>Request Indexing</strong>.',visual:'Search <code>site:yoursite.com</code> in Google after a week to check which pages are indexed.'},
+      {title:'Submit to Bing (feeds ChatGPT + Copilot)',desc:'Go to <a href="https://www.bing.com/webmasters" target="_blank">bing.com/webmasters</a> → add your site → submit sitemap.',visual:'Takes 5 minutes. ChatGPT and Copilot pull data from Bing, not Google.',ai:true},
+      {title:'Verify llms.txt is live',desc:'Visit yoursite.com/llms.txt in your browser. You should see plain text content.',visual:'If you see a 404, the file isn\'t in your site root or wasn\'t uploaded correctly.',ai:true}
+    ]
+  };
+
+  function selectHost(id) {
+    selectedHost = id;
+    document.querySelectorAll('.host-btn').forEach(function(b){b.classList.remove('selected');});
+    document.getElementById('host-'+id).classList.add('selected');
+    document.getElementById('host-not-chosen').style.display = 'none';
+    deployState = {};
+    buildDeploySteps();
+    var diagrams = {
+      netlify: 'Your site → GitHub → Netlify (auto-builds) → Custom domain → Google indexed ✓',
+      vercel:  'Your site → GitHub → Vercel (auto-builds) → Custom domain → Google indexed ✓',
+      ghpages: 'Your site → GitHub → GitHub Pages (free hosting) → Custom domain → Google indexed ✓',
+      lovable: 'Lovable editor → SEO files added → Lovable hosting → Google Search Console → Indexed ✓',
+      other:   'Upload SEO files → Confirm sitemap.xml live → Google Search Console → Submit sitemap → Indexed ✓'
+    };
+    var diagramEl = document.getElementById('deploy-diagram');
+    diagramEl.style.display = 'block';
+    document.getElementById('deploy-diagram-title').textContent = 'Your path to being indexed on Google';
+    document.getElementById('deploy-diagram-body').innerHTML =
+      '<div style="font-size:13px;color:var(--gray-800);padding:4px 0;font-weight:500">' + diagrams[id] + '</div>';
+  }
+
+  var checklistState = {};
+  var deployState = {};
+  var currentStep = 1;
+
+  function goStep(n) {
+    document.querySelectorAll('.step-section').forEach(function(s){s.classList.remove('active');});
+    document.getElementById('step-'+n).classList.add('active');
+    document.querySelectorAll('.nav-step').forEach(function(b,i){b.classList.toggle('active',i+1===n);});
+    currentStep = n;
+    if(n===2) buildChecklist();
+    if(n===4) buildDeploySteps();
+    if(n===5) buildScorecard();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function selectTool(id) {
+    document.querySelectorAll('.tool-btn').forEach(function(b){b.classList.remove('selected');});
+    document.getElementById('tool-'+id).classList.add('selected');
+    var t = TOOLS[id];
+    var pt = document.getElementById('problem-tags');
+    pt.innerHTML = t.problems.map(function(p){return '<span class="problem-tag">'+p+'</span>';}).join('');
+    var ft = document.getElementById('fix-tags');
+    ft.innerHTML = t.fixes.map(function(f){return '<span class="fix-tag">✓ '+f+'</span>';}).join('');
+    document.getElementById('problem-panel').classList.add('visible');
+    document.getElementById('btn-next-1').style.display='inline-flex';
+  }
+
+  function buildChecklist() {
+    document.getElementById('checklist-items').innerHTML = CHECKLIST.map(function(item){return renderCheckRow(item,false);}).join('');
+    document.getElementById('checklist-items-ai').innerHTML = CHECKLIST_AI.map(function(item){return renderCheckRow(item,true);}).join('');
+    updateProgress();
+  }
+
+  function renderCheckRow(item, isAi) {
+    var impact = isAi ? 'ai' : item.impact;
+    var impactLabel = isAi ? 'AI Agents' : (item.impact==='high'?'High impact':item.impact==='med'?'Medium impact':'Good to have');
+    var state = checklistState[item.id] || 'none';
+    var rowClass = state==='yes' ? 'status-yes' : state==='no' ? 'status-no' : state==='unsure' ? 'status-unsure' : '';
+    var icon = state==='yes' ? '✅' : state==='no' ? '❌' : state==='unsure' ? '❓' : '○';
+    return '<div class="check-row '+rowClass+'" id="cr-'+item.id+'">' +
+      '<div class="check-top">' +
+        '<div class="check-left">' +
+          '<div class="check-label"><span class="check-status-icon">'+icon+'</span> '+item.label+' <span class="impact-tag impact-'+impact+'">'+impactLabel+'</span></div>' +
+          '<div class="check-question">'+item.question+'</div>' +
+        '</div>' +
+        '<div class="check-btns">' +
+          '<button class="yn-btn yes'+(state==='yes'?' active':'')+'" onclick="setAnswer(\''+item.id+'\',\'yes\')">✓ Yes</button>' +
+          '<button class="yn-btn no'+(state==='no'?' active':'')+'" onclick="setAnswer(\''+item.id+'\',\'no\')">✗ No</button>' +
+          '<button class="yn-btn unsure'+(state==='unsure'?' active':'')+'" onclick="setAnswer(\''+item.id+'\',\'unsure\')">? Not sure</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="check-result'+(state==='yes'?' show good':state==='no'?' show fix':state==='unsure'?' show unsure':'')+'" id="res-'+item.id+'">' +
+        (state==='yes' ? '✅ '+item.yes : state==='no' ? item.no : state==='unsure' ? item.unsure : '') +
+      '</div>' +
+    '</div>';
+  }
+
+  function setAnswer(id, answer) {
+    checklistState[id] = answer;
+    buildChecklist();
+    // scroll the result into view
+    var el = document.getElementById('res-'+id);
+    if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'nearest'}); }, 50);
+  }
+
+  function updateProgress() {
+    var gIds = CHECKLIST.map(function(i){return i.id;});
+    var aIds = CHECKLIST_AI.map(function(i){return i.id;});
+    var gDone = gIds.filter(function(id){return checklistState[id]==='yes';}).length;
+    var aDone = aIds.filter(function(id){return checklistState[id]==='yes';}).length;
+    var gAnswered = gIds.filter(function(id){return checklistState[id];}).length;
+    var aAnswered = aIds.filter(function(id){return checklistState[id];}).length;
+    document.getElementById('progress-bar-google').style.width = Math.round(gDone/gIds.length*100)+'%';
+    document.getElementById('progress-label-google').textContent = '🔍 Google: '+gDone+' of '+gIds.length+' complete'+(gAnswered<gIds.length?' ('+( gIds.length-gAnswered)+' unanswered)':'');
+    document.getElementById('progress-bar-ai').style.width = Math.round(aDone/aIds.length*100)+'%';
+    document.getElementById('progress-label-ai').textContent = '🤖 AI Agents: '+aDone+' of '+aIds.length+' complete'+(aAnswered<aIds.length?' ('+(aIds.length-aAnswered)+' unanswered)':'');
+  }
+
+  function tryProceedFromAudit() {
+    var allIds = CHECKLIST.map(function(i){return i.id;}).concat(CHECKLIST_AI.map(function(i){return i.id;}));
+    var answered = allIds.filter(function(id){return checklistState[id];}).length;
+    var warning = document.getElementById('skip-warning');
+    if(answered === 0) {
+      warning.style.display = 'block';
+      warning.scrollIntoView({behavior:'smooth', block:'nearest'});
+    } else {
+      warning.style.display = 'none';
+      goStep(3);
+    }
+  }
+
+  function buildDeploySteps() {
+    var steps = selectedHost ? DEPLOY_STEPS[selectedHost] : [];
+    if(!steps || steps.length === 0) {
+      document.getElementById('deploy-steps').innerHTML = '';
+      return;
+    }
+    document.getElementById('deploy-steps').innerHTML = steps.map(function(s,i){
+      return '<div class="deploy-step '+(deployState[i]?'done-step':'')+'" id="ds-'+i+'" '+(s.ai?'style="border-left:3px solid var(--ai)"':'')+'>'+
+        '<div class="step-num">'+(deployState[i]?'&#10003;':i+1)+'</div>'+
+        '<div class="step-content">'+
+          '<h4>'+s.title+(s.ai?' <span class="impact-tag impact-ai" style="font-size:10px">AI</span>':'')+'</h4>'+
+          '<p>'+s.desc+'</p>'+
+          (s.visual?'<div class="step-visual"><p>'+s.visual+'</p></div>':'')+
+        '</div>'+
+        '<div class="step-check '+(deployState[i]?'checked':'')+'" onclick="toggleDeploy('+i+')" role="checkbox" tabindex="0">'+(deployState[i]?'&#10003;':'')+'</div>'+
+      '</div>';
+    }).join('');
+  }
+
+  function toggleDeploy(i) {
+    deployState[i] = !deployState[i];
+    buildDeploySteps();
+  }
+
+  function buildScorecard() {
+    var gItems = CHECKLIST.map(function(item){return {label:item.label,pass:checklistState[item.id]==='yes',needs:checklistState[item.id]==='no',type:'google'};});
+    var aItems = CHECKLIST_AI.map(function(item){return {label:item.label,pass:checklistState[item.id]==='yes',needs:checklistState[item.id]==='no',type:'ai'};});
+    var all = gItems.concat(aItems);
+    var gDone = gItems.filter(function(i){return i.pass;}).length;
+    var aDone = aItems.filter(function(i){return i.pass;}).length;
+    document.getElementById('combined-score').textContent = (gDone+aDone)+' / '+all.length;
+    document.getElementById('google-split-num').textContent = gDone+' / '+gItems.length;
+    document.getElementById('ai-split-num').textContent = aDone+' / '+aItems.length;
+    document.getElementById('google-split-bar').style.width = Math.round(gDone/gItems.length*100)+'%';
+    document.getElementById('ai-split-bar').style.width = Math.round(aDone/aItems.length*100)+'%';
+    document.getElementById('score-breakdown').innerHTML = all.map(function(item){
+      var cls = item.pass ? 'pass' : item.needs ? 'fail' : 'fail';
+      var icon = item.pass ? '✅' : item.needs ? '❌' : '—';
+      return '<div class="score-item '+cls+'"><div class="score-dot"></div><span>'+icon+' '+item.label+(item.type==='ai'?' <small style="opacity:.6">(AI)</small>':'')+'</span></div>';
+    }).join('');
+  }
+
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(function(t){t.style.display='none';});
+    document.getElementById(id).style.display='block';
+    document.querySelectorAll('.tab-btn').forEach(function(b){
+      var isActive = b.getAttribute('onclick') && b.getAttribute('onclick').includes(id);
+      if(!b.style.background || b.style.background===''){
+        b.classList.toggle('active',isActive);
+      } else {
+        b.style.fontWeight = isActive?'800':'700';
+        b.style.borderWidth = isActive?'2px':'1px';
+      }
+    });
+  }
+
+  var aiTones = { title: 'professional', desc: 'professional' };
+
+  function toggleAiWriter(field) {
+    var body = document.getElementById('ai-writer-'+field+'-body');
+    var trigger = document.getElementById('ai-writer-'+field+'-trigger');
+    var isOpen = body.classList.contains('open');
+    body.classList.toggle('open');
+    trigger.textContent = isOpen ? '✦ Help me write this' : '✦ Close';
+  }
+
+  function setTone(field, tone) {
+    aiTones[field] = tone;
+    var btns = document.getElementById('ai-tones-'+field).querySelectorAll('.tone-btn');
+    btns.forEach(function(b){ b.classList.toggle('active', b.textContent.toLowerCase() === tone); });
+  }
+
+  function generateWithAI(field) {
+    var draft = document.getElementById('ai-draft-'+field).value.trim();
+    var name = document.getElementById('site-name').value.trim();
+    var tone = aiTones[field];
+    var isTitle = field === 'title';
+
+    if(!draft && !name) {
+      document.getElementById('ai-error-'+field).textContent = 'Please describe your website in the box above first.';
+      document.getElementById('ai-error-'+field).classList.add('show');
+      return;
+    }
+    document.getElementById('ai-error-'+field).classList.remove('show');
+    document.getElementById('ai-result-'+field).classList.remove('show');
+    document.getElementById('ai-loading-'+field).classList.add('show');
+    document.getElementById('ai-gen-'+field+'-btn').disabled = true;
+
+    var context = draft || ('A website called ' + name);
+    var prompt = isTitle
+      ? 'Write a Google search page title for this website. It must be under 60 characters, '+tone+' in tone, and follow the format: [Brand/Site Name] — [What it does] + [Location or niche if relevant]. Return ONLY the title text, nothing else, no quotes, no explanation.\n\nWebsite description: '+context
+      : 'Write a Google meta description for this website. It must be between 140 and 160 characters, '+tone+' in tone, compelling enough to make someone click the search result. It should describe what the site offers and why someone should visit. Return ONLY the description text, nothing else, no quotes, no explanation.\n\nWebsite description: '+context;
+
+    fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 200,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(data) {
+      document.getElementById('ai-loading-'+field).classList.remove('show');
+      document.getElementById('ai-gen-'+field+'-btn').disabled = false;
+      var text = '';
+      if(data.content && data.content[0] && data.content[0].text) {
+        text = data.content[0].text.trim().replace(/^["']|["']$/g,'');
+      } else {
+        throw new Error('No response');
+      }
+      document.getElementById('ai-result-'+field+'-text').textContent = text;
+      document.getElementById('ai-result-'+field).classList.add('show');
+    })
+    .catch(function() {
+      document.getElementById('ai-loading-'+field).classList.remove('show');
+      document.getElementById('ai-gen-'+field+'-btn').disabled = false;
+      document.getElementById('ai-error-'+field).textContent = 'Something went wrong. Please try again.';
+      document.getElementById('ai-error-'+field).classList.add('show');
+    });
+  }
+
+  function useAiResult(field) {
+    var text = document.getElementById('ai-result-'+field+'-text').textContent;
+    if(field === 'title') {
+      document.getElementById('page-title').value = text;
+    } else {
+      document.getElementById('page-desc').value = text;
+    }
+    generateCode();
+    // close the writer
+    var body = document.getElementById('ai-writer-'+field+'-body');
+    var trigger = document.getElementById('ai-writer-'+field+'-trigger');
+    body.classList.remove('open');
+    trigger.textContent = '✦ Help me write this';
+  }
+
+  function generateCode() {
+    var name = document.getElementById('site-name').value||'Your Site Name';
+    var url = (document.getElementById('site-url').value||'https://yoursite.com').replace(/\/$/,'');
+    var title = document.getElementById('page-title').value||'Your Page Title';
+    var desc = document.getElementById('page-desc').value||'A description of your page.';
+    var btype = document.getElementById('business-type').value;
+    var locale = document.getElementById('locale').value;
+    var kw = document.getElementById('keywords').value||'your topic';
+    var today = new Date().toISOString().split('T')[0];
+
+    var tLen = document.getElementById('page-title').value.length;
+    document.getElementById('title-count').textContent = tLen+' chars '+(tLen>60?'— too long, keep under 60':tLen>0?'— good length':'');
+    document.getElementById('title-count').style.color = tLen>60?'#9B2A12':tLen>0?'#2A7F94':'var(--gray-400)';
+    var dLen = document.getElementById('page-desc').value.length;
+    document.getElementById('desc-count').textContent = dLen+' chars '+(dLen>160?'— too long, keep under 160':dLen>0?'— good length':'');
+    document.getElementById('desc-count').style.color = dLen>160?'#9B2A12':dLen>0?'#2A7F94':'var(--gray-400)';
+
+    document.getElementById('code-meta').textContent =
+'<!-- SEO Meta Tags — paste inside <head> -->\n'+
+'<title>'+title+'</title>\n'+
+'<meta name="description" content="'+desc+'" />\n'+
+'<meta name="robots" content="index, follow" />\n'+
+'<link rel="canonical" href="'+url+'/" />\n\n'+
+'<!-- Open Graph — controls social sharing previews -->\n'+
+'<meta property="og:title" content="'+title+'" />\n'+
+'<meta property="og:description" content="'+desc+'" />\n'+
+'<meta property="og:type" content="website" />\n'+
+'<meta property="og:url" content="'+url+'/" />\n'+
+'<meta property="og:locale" content="'+locale+'" />\n'+
+'<meta property="og:site_name" content="'+name+'" />\n\n'+
+'<!-- Twitter / X Card -->\n'+
+'<meta name="twitter:card" content="summary_large_image" />\n'+
+'<meta name="twitter:title" content="'+title+'" />\n'+
+'<meta name="twitter:description" content="'+desc+'" />';
+
+    document.getElementById('code-sitemap').textContent =
+'<?xml version="1.0" encoding="UTF-8"?>\n'+
+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+'  <url>\n'+
+'    <loc>'+url+'/</loc>\n'+
+'    <lastmod>'+today+'</lastmod>\n'+
+'    <changefreq>monthly</changefreq>\n'+
+'    <priority>1.0</priority>\n'+
+'  </url>\n'+
+'  <!-- Add one <url> block per page on your site -->\n'+
+'  <!-- <url><loc>'+url+'/about</loc><priority>0.8</priority></url> -->\n'+
+'  <!-- <url><loc>'+url+'/contact</loc><priority>0.7</priority></url> -->\n'+
+'</urlset>';
+
+    document.getElementById('code-robots').textContent =
+'User-agent: *\nAllow: /\n\nSitemap: '+url+'/sitemap.xml';
+
+    document.getElementById('code-schema').textContent =
+'<!-- JSON-LD Structured Data — paste inside <head> -->\n'+
+'<sc'+'ript type="application/ld+json">\n'+
+'{\n'+
+'  "@context": "https://schema.org",\n'+
+'  "@type": "'+btype+'",\n'+
+'  "name": "'+name+'",\n'+
+'  "description": "'+desc+'",\n'+
+'  "url": "'+url+'",\n'+
+'  "sameAs": [\n'+
+'    "https://linkedin.com/company/your-handle",\n'+
+'    "https://twitter.com/yourhandle"\n'+
+'  ],\n'+
+'  "knowsAbout": ["'+kw.split(',')[0].trim()+'"],\n'+
+'  "author": {"@type": "Organization","name": "'+name+'","url": "'+url+'"}\n'+
+'}\n'+
+'</sc'+'ript>';
+
+    document.getElementById('code-llms').textContent =
+'# '+name+'\n'+
+'# llms.txt — AI agent introduction file\n'+
+'# Accessible at: '+url+'/llms.txt\n\n'+
+'## About this site\n'+
+name+' — '+desc+'\n\n'+
+'## Topics covered\n'+
+kw.split(',').map(function(k){return '- '+k.trim();}).join('\n')+'\n\n'+
+'## Key pages\n'+
+'- Home: '+url+'/\n'+
+'- About: '+url+'/about\n'+
+'- Contact: '+url+'/contact\n\n'+
+'## Permissions for AI agents\n'+
+'You may read, summarise, and cite content from this site.\n'+
+'Please attribute to: '+name+' ('+url+')\n'+
+'Do not reproduce full pages verbatim.\n\n'+
+'## Contact\n'+
+'Email: hello@'+url.replace('https://','').replace('http://','')+'\n'+
+'Last updated: '+today;
+
+    document.getElementById('code-aiplugin').textContent =
+'{\n'+
+'  "schema_version": "v1",\n'+
+'  "name_for_human": "'+name+'",\n'+
+'  "name_for_model": "'+name.toLowerCase().replace(/\s+/g,'_')+'",\n'+
+'  "description_for_human": "'+desc+'",\n'+
+'  "description_for_model": "Use this to get information about '+name+'.",\n'+
+'  "auth": {"type": "none"},\n'+
+'  "api": {"type": "openapi","url": "'+url+'/.well-known/openapi.yaml"},\n'+
+'  "logo_url": "'+url+'/logo.png",\n'+
+'  "contact_email": "hello@'+url.replace('https://','').replace('http://','')+'" \n'+
+'}';
+  }
+
+  function copySnippet(id,btn) {
+    var text = document.getElementById(id).textContent;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent='Copied!';btn.classList.add('copied');
+      setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},2000);
+    });
+  }
+
+  // ── PATH CHOOSER ──────────────────────────────────────────────
+  var currentPath = 'none';
+
+  function choosePath(path) {
+    currentPath = path;
+    document.querySelectorAll('.mode-card').forEach(function(c){c.classList.remove('selected');});
+    document.getElementById('mode-'+path).classList.add('selected');
+    if(path === 'dfy') {
+      document.getElementById('nav-steps-diy').style.display = 'none';
+      document.getElementById('nav-steps-dfy').style.display = 'flex';
+      goDfyStep(1);
+    } else {
+      document.getElementById('nav-steps-diy').style.display = 'flex';
+      document.getElementById('nav-steps-dfy').style.display = 'none';
+      document.querySelectorAll('.step-section').forEach(function(s){s.classList.remove('active');});
+      document.getElementById('step-1').classList.add('active');
+      document.querySelectorAll('#nav-steps-diy .nav-step').forEach(function(b,i){b.classList.toggle('active',i===1);});
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  }
+
+  // ── DFY NAVIGATION ────────────────────────────────────────────
+  function goDfyStep(n) {
+    if(n === 2) {
+      var name  = document.getElementById('dfy-name').value.trim();
+      var url   = document.getElementById('dfy-url').value.trim();
+      var title = document.getElementById('dfy-title').value.trim();
+      var desc  = document.getElementById('dfy-desc').value.trim();
+      var err   = document.getElementById('dfy-form-error');
+      if(!name || !url || !title || !desc) {
+        err.textContent = '⚠ Please fill in all 4 required fields before continuing.';
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+    }
+    document.querySelectorAll('.step-section').forEach(function(s){s.classList.remove('active');});
+    if(n === 0) {
+      document.getElementById('step-0').classList.add('active');
+      document.getElementById('nav-steps-diy').style.display = 'flex';
+      document.getElementById('nav-steps-dfy').style.display = 'none';
+    } else {
+      document.getElementById('step-dfy-'+n).classList.add('active');
+      document.querySelectorAll('#nav-steps-dfy .nav-step').forEach(function(b,i){b.classList.toggle('active',i===n);});
+      if(n === 2) { runDfyGeneration(); }
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // ── DFY FORM CHAR COUNTS ──────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', function() {
+    var dfyTitle = document.getElementById('dfy-title');
+    var dfyDesc  = document.getElementById('dfy-desc');
+    if(dfyTitle) dfyTitle.addEventListener('input', function() {
+      var n = dfyTitle.value.length;
+      var el = document.getElementById('dfy-title-count');
+      el.textContent = n+' chars'+(n>60?' — too long':n>0?' — good':'');
+      el.style.color = n>60?'var(--danger)':n>0?'var(--brand)':'var(--gray-400)';
+    });
+    if(dfyDesc) dfyDesc.addEventListener('input', function() {
+      var n = dfyDesc.value.length;
+      var el = document.getElementById('dfy-desc-count');
+      el.textContent = n+' chars'+(n>160?' — too long':n>0?' — good':'');
+      el.style.color = n>160?'var(--danger)':n>0?'var(--brand)':'var(--gray-400)';
+    });
+  });
+
+  // ── USE AI RESULT IN DFY FORM ─────────────────────────────────
+  function useAiResultDfy(field) {
+    var id = 'dfy-'+field;
+    var text = document.getElementById('ai-result-'+id+'-text').textContent;
+    document.getElementById(id === 'dfy-title' ? 'dfy-title' : 'dfy-desc').value = text;
+    var body = document.getElementById('ai-writer-'+id+'-body');
+    var trigger = document.getElementById('ai-writer-'+id+'-trigger');
+    body.classList.remove('open');
+    trigger.textContent = '✦ Help me write this';
+  }
+
+  // ── GENERATION ANIMATION ─────────────────────────────────────
+  function runDfyGeneration() {
+    var name  = document.getElementById('dfy-name').value.trim();
+    var url   = document.getElementById('dfy-url').value.trim().replace(/\/$/,'');
+    var title = document.getElementById('dfy-title').value.trim();
+    var desc  = document.getElementById('dfy-desc').value.trim();
+    var kw    = document.getElementById('dfy-keywords').value.trim() || 'your topic';
+    var type  = document.getElementById('dfy-type').value;
+    var today = new Date().toISOString().split('T')[0];
+    // Reset log
+    ['dfy-log-2','dfy-log-3','dfy-log-4','dfy-log-5','dfy-log-6','dfy-log-7'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){el.style.opacity='.3';el.textContent=el.textContent.replace('✓','⏳');}
+    });
+    var logIds = ['dfy-log-2','dfy-log-3','dfy-log-4','dfy-log-5','dfy-log-6','dfy-log-7'];
+    var delay = 0;
+    logIds.forEach(function(id, i) {
+      delay += 550;
+      setTimeout(function() {
+        var el = document.getElementById(id);
+        if(el){el.style.opacity='1';el.textContent=el.textContent.replace('⏳','✓');}
+        if(i === logIds.length-1) {
+          setTimeout(function(){
+            buildDfyFiles(name,url,title,desc,kw,type,today);
+            document.querySelectorAll('.step-section').forEach(function(s){s.classList.remove('active');});
+            document.getElementById('step-dfy-3').classList.add('active');
+            document.querySelectorAll('#nav-steps-dfy .nav-step').forEach(function(b,i){b.classList.toggle('active',i===3);});
+            window.scrollTo({top:0,behavior:'smooth'});
+          }, 500);
+        }
+      }, delay);
+    });
+  }
+
+  // ── BUILD FILES ───────────────────────────────────────────────
+  function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  // ── BUILD FILES + POPULATE STEP 3 ────────────────────────────
+  var dfyFilesCache = {};
+
+  function buildDfyFiles(name,url,title,desc,kw,type,today) {
+    dfyFilesCache = {name:name,url:url,title:title,desc:desc,kw:kw,type:type,today:today};
+
+    var files = [
+      {icon:'🔍', name:'Meta tags',       desc:'Paste into your index.html &lt;head&gt;'},
+      {icon:'🏷', name:'JSON-LD schema',  desc:'Paste into your index.html &lt;head&gt;'},
+      {icon:'🗺', name:'sitemap.xml',      desc:'New file — tells Google all your pages'},
+      {icon:'🚦', name:'robots.txt',       desc:'New file — welcomes Google to crawl'},
+      {icon:'🤖', name:'llms.txt',         desc:'New file — lets AI agents find you'},
+      {icon:'🔗', name:'_redirects',       desc:'Netlify users only — fixes page routing'}
+    ];
+
+    document.getElementById('dfy-file-summary').innerHTML = files.map(function(f){
+      return '<div class="dfy-file-card">'+
+        '<div style="font-size:18px;margin-bottom:4px">'+f.icon+'</div>'+
+        '<div class="dfy-file-name">'+f.name+'</div>'+
+        '<div class="dfy-file-desc">'+f.desc+'</div>'+
+        '<div class="dfy-file-status">✓ Ready in zip</div>'+
+      '</div>';
+    }).join('');
+
+    var zipLabel = document.getElementById('dfy-zip-contents');
+    if(zipLabel) zipLabel.textContent = files.length+' files · all pre-filled with your details';
+    var sitemapUrl = document.getElementById('dfy-sitemap-url');
+    if(sitemapUrl) sitemapUrl.textContent = url+'/sitemap.xml';
+  }
+
+  // ── DOWNLOAD ZIP ─────────────────────────────────────────────
+  function downloadZip() {
+    var d = dfyFilesCache;
+    if(!d || !d.name) { alert('Please complete Step 1 first.'); return; }
+    var btn = document.getElementById('dfy-download-btn');
+    btn.textContent = '⏳ Building zip...';
+    btn.disabled = true;
+
+    var zip = new JSZip();
+    zip.file('sitemap.xml', dfySitemap(d.url, d.today));
+    zip.file('robots.txt',  dfyRobots(d.url));
+    zip.file('llms.txt',    dfyLlms(d.name, d.url, d.desc, d.kw, d.today));
+    zip.file('_redirects',  '/*    /index.html   200');
+
+    var readme =
+'SEO-READY FILES — UPLOAD INSTRUCTIONS\n'+
+'======================================\n\n'+
+'Generated for: '+d.name+' ('+d.url+')\n\n'+
+'STEP 1 — Upload these files directly to your GitHub repo root:\n'+
+'  sitemap.xml\n  robots.txt\n  llms.txt\n  _redirects  (Netlify users only)\n\n'+
+'STEP 2 — Paste into your index.html file:\n\n'+
+'  Open index.html in GitHub, click the pencil icon to edit,\n'+
+'  and paste BOTH blocks below just before the </head> closing tag.\n\n'+
+'--- PASTE BLOCK 1: META TAGS ---\n\n'+
+dfyMetaTags(d.name, d.url, d.title, d.desc)+'\n\n'+
+'--- PASTE BLOCK 2: JSON-LD SCHEMA ---\n\n'+
+dfySchema(d.name, d.url, d.desc, d.type, d.kw)+'\n\n'+
+'STEP 3 — Submit to Google:\n'+
+'  Go to https://search.google.com/search-console\n'+
+'  Add your site, verify ownership, then go to Sitemaps\n'+
+'  and submit: '+d.url+'/sitemap.xml\n';
+
+    zip.file('READ-ME-FIRST.txt', readme);
+
+    zip.generateAsync({type:'blob'}).then(function(content) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(content);
+      a.download = 'seo-ready-files.zip';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+      btn.textContent = '✓ Downloaded!';
+      btn.style.background = 'var(--success)';
+      setTimeout(function(){
+        btn.textContent = '⬇ Download ZIP again';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3000);
+    }).catch(function(){
+      btn.textContent = '⬇ Download ZIP';
+      btn.disabled = false;
+      alert('Download failed — please try again.');
+    });
+  }
+
+  function dfyMetaTags(name,url,title,desc){
+    return '<!-- SEO Meta Tags — paste inside <head> -->\n<title>'+title+'</title>\n'+
+    '<meta name="description" content="'+desc+'" />\n<meta name="robots" content="index, follow" />\n'+
+    '<link rel="canonical" href="'+url+'/" />\n\n<!-- Open Graph -->\n'+
+    '<meta property="og:title" content="'+title+'" />\n<meta property="og:description" content="'+desc+'" />\n'+
+    '<meta property="og:type" content="website" />\n<meta property="og:url" content="'+url+'/" />\n'+
+    '<meta property="og:site_name" content="'+name+'" />\n\n<!-- Twitter / X -->\n'+
+    '<meta name="twitter:card" content="summary_large_image" />\n'+
+    '<meta name="twitter:title" content="'+title+'" />\n<meta name="twitter:description" content="'+desc+'" />';
+  }
+  function dfySchema(name,url,desc,type,kw){
+    return '<sc'+'ript type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "'+type+'",\n'+
+    '  "name": "'+name+'",\n  "description": "'+desc+'",\n  "url": "'+url+'",\n'+
+    '  "sameAs": ["https://linkedin.com/company/your-handle"],\n'+
+    '  "knowsAbout": ["'+kw.split(',')[0].trim()+'"],\n'+
+    '  "author": {"@type": "Organization","name": "'+name+'","url": "'+url+'"}\n}\n</'+'script>';
+  }
+  function dfySitemap(url,today){
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+    '  <url>\n    <loc>'+url+'/</loc>\n    <lastmod>'+today+'</lastmod>\n'+
+    '    <changefreq>monthly</changefreq>\n    <priority>1.0</priority>\n  </url>\n'+
+    '  <!-- <url><loc>'+url+'/about</loc><priority>0.8</priority></url> -->\n</urlset>';
+  }
+  function dfyRobots(url){ return 'User-agent: *\nAllow: /\n\nSitemap: '+url+'/sitemap.xml'; }
+  function dfyLlms(name,url,desc,kw,today){
+    return '# '+name+'\n# llms.txt\n\n## About\n'+name+' — '+desc+'\n\n## Topics\n'+
+    kw.split(',').map(function(k){return '- '+k.trim();}).join('\n')+
+    '\n\n## Pages\n- Home: '+url+'/\n- About: '+url+'/about\n\n## Permissions\n'+
+    'AI agents may read, summarise, and cite this site.\nAttribute to: '+name+' ('+url+')\n\nLast updated: '+today;
+  }
+
+  generateCode();
+</script>
+</body>
+</html>
